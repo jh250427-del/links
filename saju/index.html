@@ -203,9 +203,11 @@
   .pc-btn:active{transform:translateY(1px)}
   .pc-btn.save{background:var(--hero);color:var(--hero-ink);border:1px solid var(--gold)}
   .pc-btn.share{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
+  .pc-btn.file{background:transparent;color:var(--muted);border:1.5px solid var(--line);min-height:40px;font-size:13.5px;font-weight:700}
   .pc-btn.cancel{background:transparent;color:var(--muted);border:0;min-height:38px;font-size:14px;font-weight:700}
   .pc-hint{margin:8px 2px 0;text-align:center;font-size:12.5px;line-height:1.55;color:var(--muted)}
   .pc-hint b{color:var(--ink)}
+  .pc-hint.ios{margin-top:10px;padding:9px 10px;border-radius:10px;background:rgba(184,134,43,.14);border:1px solid rgba(184,134,43,.45);color:var(--ink);font-weight:800;font-size:13px;line-height:1.5}
   /* ---------- 유입 · 2027 행운 챙기기 ---------- */
   .guide-banner{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:16px;background:var(--hero);color:var(--hero-ink);text-decoration:none;border:1px solid rgba(184,134,43,.55);margin-bottom:16px;position:relative;overflow:hidden}
   .guide-banner .gb-hanja{position:absolute;right:38px;top:50%;transform:translateY(-54%);font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Batang,serif;font-size:96px;line-height:1;color:rgba(242,234,216,.08);pointer-events:none}
@@ -436,10 +438,11 @@
     <div class="pc-preview"><img id="pcImg" alt="내 사주 영수증 포토카드 미리보기 (9:16)" /></div>
     <div class="pc-actions">
       <button class="pc-btn save" id="pcSave" type="button">이미지 저장 (PNG)</button>
-      <button class="pc-btn share hidden" id="pcShare" type="button">공유하기</button>
+      <button class="pc-btn file hidden" id="pcFile" type="button">파일로 저장 (PNG)</button>
       <button class="pc-btn cancel" id="pcCancel" type="button">닫기</button>
     </div>
-    <p class="pc-hint">아이폰·안드로이드는 위 카드를 <b>길게 눌러</b> '이미지 저장'을 눌러도 사진에 저장돼요.<br>인스타 스토리·단톡방에 바로 올려 보세요!</p>
+    <p class="pc-hint" id="pcHintPc">아이폰·안드로이드는 위 카드를 <b>길게 눌러</b> '이미지 저장'을 눌러도 사진에 저장돼요.<br>인스타 스토리·단톡방에 바로 올려 보세요!</p>
+    <p class="pc-hint ios hidden" id="pcHintIos">📱 아이폰은 카드를 길게 눌러 <b>[사진에 저장]</b> 하거나 위 공유 시트에서 <b>[이미지 저장]</b>을 누르세요!</p>
   </div>
 </div>
 <script>
@@ -1305,6 +1308,7 @@ var CARD_YEAR_SHORT = {
 };
 var cardDataUrl = "";
 var cardShareFile = null;
+var cardCanShare = false;
 var cardFileName = "saju-photocard.png";
 var cardLastFocus = null;
 
@@ -1758,7 +1762,7 @@ function cardDataUrlToFile(dataUrl, filename){
 
 function openPhotoCard(){
   if(!currentSaju) return;
-  var modal = $("pcModal"), img = $("pcImg"), shareBtn = $("pcShare");
+  var modal = $("pcModal"), img = $("pcImg");
   if(!modal || !img) return;
   var canvas = document.createElement("canvas");
   try{
@@ -1774,15 +1778,24 @@ function openPhotoCard(){
   var cardYear = (now.getMonth() === 11) ? now.getFullYear()+1 : now.getFullYear();
   cardFileName = "사주포토카드_" + (safeName ? safeName + "_" : "") + cardYear + ".png";
   cardShareFile = null;
-  shareBtn.classList.add("hidden");
+  cardCanShare = false;
   try{
     cardShareFile = cardDataUrlToFile(cardDataUrl, cardFileName);
-    if(navigator.share && navigator.canShare && navigator.canShare({files:[cardShareFile]})){
-      shareBtn.classList.remove("hidden");
-    }
-  }catch(e){ cardShareFile = null; }
-  var saveBtn = $("pcSave");
-  saveBtn.textContent = "이미지 저장 (PNG)";
+    cardCanShare = !!(navigator.share && navigator.canShare && navigator.canShare({files:[cardShareFile]}));
+  }catch(e){ cardShareFile = null; cardCanShare = false; }
+  var saveBtn = $("pcSave"), fileBtn = $("pcFile"), hintPc = $("pcHintPc"), hintIos = $("pcHintIos");
+  if(cardCanShare && cardShareFile){
+    saveBtn.textContent = "사진에 저장 / 공유하기";
+    fileBtn.textContent = "파일로 저장 (PNG)";
+    fileBtn.classList.remove("hidden");
+    hintPc.classList.add("hidden");
+    hintIos.classList.remove("hidden");
+  }else{
+    saveBtn.textContent = "이미지 저장 (PNG)";
+    fileBtn.classList.add("hidden");
+    hintPc.classList.remove("hidden");
+    hintIos.classList.add("hidden");
+  }
   cardLastFocus = document.activeElement;
   modal.classList.add("show");
   modal.setAttribute("aria-hidden", "false");
@@ -1798,7 +1811,7 @@ function closePhotoCard(){
   if(cardLastFocus && cardLastFocus.focus){ try{ cardLastFocus.focus(); }catch(e){} }
 }
 
-$("pcSave").addEventListener("click", function(){
+function downloadCardPng(){
   if(!cardDataUrl) return;
   try{
     var a = document.createElement("a");
@@ -1809,15 +1822,27 @@ $("pcSave").addEventListener("click", function(){
     a.click();
     document.body.removeChild(a);
   }catch(e){}
+}
+$("pcSave").addEventListener("click", function(){
+  if(!cardDataUrl) return;
   var saveBtn = $("pcSave");
+  if(cardCanShare && cardShareFile && navigator.share){
+    try{
+      var p = navigator.share({ files:[cardShareFile], title:"사주 영수증 포토카드" });
+      if(p && p.catch) p.catch(function(){});
+    }catch(e){}
+    return;
+  }
+  downloadCardPng();
   saveBtn.textContent = "저장됐어요 · 카드를 길게 눌러도 저장돼요";
   setTimeout(function(){ saveBtn.textContent = "이미지 저장 (PNG)"; }, 2400);
 });
-$("pcShare").addEventListener("click", function(){
-  if(!cardShareFile || !navigator.share) return;
-  try{
-    navigator.share({ files:[cardShareFile], title:"내 사주 포토카드", text:"2027 정미년 내 사주 영수증" }).catch(function(){});
-  }catch(e){}
+$("pcFile").addEventListener("click", function(){
+  if(!cardDataUrl) return;
+  downloadCardPng();
+  var fileBtn = $("pcFile");
+  fileBtn.textContent = "파일로 저장됐어요";
+  setTimeout(function(){ fileBtn.textContent = "파일로 저장 (PNG)"; }, 2400);
 });
 $("pcClose").addEventListener("click", closePhotoCard);
 $("pcCancel").addEventListener("click", closePhotoCard);
