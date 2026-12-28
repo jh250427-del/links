@@ -189,6 +189,51 @@
   footer{color:var(--muted);font-size:13px;line-height:1.7;padding:6px 4px 0}
   .copy-row{display:grid;grid-template-columns:1fr;gap:10px;margin-top:4px}
   .btn.photo{background:linear-gradient(135deg,#d9b66c,#b88a3c);color:#1b1408;border:0;font-size:16px;min-height:52px;font-weight:900;letter-spacing:.01em}
+  .btn.link-btn{text-decoration:none}
+  /* ---------- 상단 2027 판정 배너 ---------- */
+  .verdict-card{
+    position:relative; overflow:hidden; margin-bottom:16px; padding:20px 18px 16px;
+    border:1.5px solid rgba(184,134,43,.55); border-radius:20px;
+    background:radial-gradient(circle at 100% 0%, rgba(184,134,43,.18), transparent 55%),
+               linear-gradient(135deg, #fcf7ec 0%, #f6ecd6 55%, #f1e3c2 100%);
+    color:#2b2110;
+  }
+  .verdict-card .vb-hanja{
+    position:absolute; right:6px; top:-16px; pointer-events:none;
+    font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Batang,serif;
+    font-weight:900; font-size:120px; line-height:1; color:rgba(184,134,43,.13);
+  }
+  .vb-orn{position:relative; text-align:center; color:#b8862b; font-size:12px; letter-spacing:7px; line-height:1; margin-bottom:8px}
+  .vb-kicker{position:relative; margin:0; text-align:center; font-size:14px; font-weight:900; color:#9c7425; letter-spacing:.01em; word-break:keep-all}
+  .vb-line{
+    position:relative; margin:6px 0 0; text-align:center; word-break:keep-all;
+    font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Batang,serif;
+    font-size:20px; font-weight:900; line-height:1.5; color:#241b0d;
+  }
+  .vb-tags{position:relative; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:10px}
+  .vb-tag{
+    font-size:12px; font-weight:800; border-radius:999px; padding:3px 10px;
+    background:rgba(184,134,43,.14); color:#7a5a1c; border:1px solid rgba(184,134,43,.35);
+  }
+  .vb-btn{margin-top:14px; min-height:54px; font-size:17px}
+  .vb-note{position:relative; margin:8px 0 0; text-align:center; font-size:12px; color:#7c6a4a; line-height:1.5; word-break:keep-all}
+  @media (prefers-color-scheme: dark){
+    .verdict-card{
+      border-color:rgba(217,169,79,.55);
+      background:radial-gradient(circle at 100% 0%, rgba(217,169,79,.22), transparent 55%),
+                 linear-gradient(135deg, #2b2417 0%, #241d11 55%, #1d170d 100%);
+      color:#f3e9d5;
+    }
+    .verdict-card .vb-hanja{color:rgba(217,169,79,.16)}
+    .vb-orn{color:#d9a94f}
+    .vb-kicker{color:#e3b965}
+    .vb-line{color:#fbf3e2}
+    .vb-tag{background:rgba(217,169,79,.16); color:#e7c273; border-color:rgba(217,169,79,.4)}
+    .vb-note{color:#c2b08c}
+  }
+  /* ---------- 광고 슬롯 (기본 숨김 · enabled:true 일 때만 표시) ---------- */
+  .ad-slot{display:none;margin:16px 0;text-align:center}
+  .ad-slot.active{display:block}
   /* ---------- 포토카드 모달 ---------- */
   .pc-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(12,11,10,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .pc-modal.show{display:flex}
@@ -243,12 +288,25 @@
     .kv{grid-template-columns:84px 1fr}
     .field-row{grid-template-columns:88px 1fr}
     .oh-row{grid-template-columns:56px 1fr 46px;gap:9px}
+    .vb-line{font-size:18px}
+    .verdict-card .vb-hanja{font-size:92px;top:-10px}
   }
   @media (prefers-reduced-motion:reduce){
     .bar i{transition:none}
     html{scroll-behavior:auto}
   }
 </style>
+<!-- ============================================================
+     광고 슬롯 사전 준비 (현재 비활성 · 화면에 빈 박스 0개)
+     · 애드센스 승인 후: 본문 script의 ADS_CONFIG 에서 enabled:true 와
+       adsenseClient:"ca-pub-..." 를 채우면 스크립트가 자동 로드됩니다.
+       특정 위치 수동 광고는 adsenseSlots 에 숫자 slot ID를 넣으면 됩니다.
+     · 카카오 애드핏 승인 후: ADS_CONFIG 에 enabled:true 와
+       adfitUnit:"DAN-..." 를 채우면 자동 활성화됩니다.
+     · 기본값 enabled:false 라서 지금은 스크립트 요청도, 빈 회색 박스도 없습니다.
+     · ADSENSE_CLIENT_ID 주석 자리 (헤드에 직접 넣을 경우 참고):
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+     ============================================================ -->
 </head>
 <body>
 <div class="wrap">
@@ -345,8 +403,9 @@
   <div class="example-note show" id="exampleNote">아래는 예시 사주예요. 위 칸에 본인 생년월일시를 넣고 다시 눌러보세요.</div>
 
   <div id="result"></div>
+  <div class="ad-slot" data-ad-slot="result-bottom" aria-hidden="true" hidden></div>
 
-  <section class="card luck-card" aria-label="더 자세히 보기와 2027 정미년 행운 챙기기">
+  <section class="card luck-card" id="luckCard" aria-label="더 자세히 보기와 2027 정미년 행운 챙기기">
     <a class="guide-banner" href="https://ggultemnote.tistory.com/14" target="_blank" rel="noopener noreferrer">
       <span class="gb-hanja" aria-hidden="true">羊</span>
       <span class="gb-main">2027년 양띠해, 내 사주에 귀인 있는지 더 자세히 보기</span>
@@ -355,11 +414,11 @@
 
     <div class="luck-head">
       <div class="luck-orn" aria-hidden="true">✦ ✦ ✦</div>
-      <h2>2027 정미년 행운 챙기기</h2>
-      <p class="sub">붉은 양의 해, 새해 기운을 담은 작은 소품 3가지</p>
+      <h2 id="luckTitle">2027 정미년 행운 챙기기</h2>
+      <p class="sub" id="luckSub">붉은 양의 해, 새해 기운을 담은 작은 소품 3가지</p>
     </div>
     <p class="affiliate-note">※ 이 추천 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
-    <div class="luck-list">
+    <div class="luck-list" id="luckList">
       <a class="luck-item" href="https://link.coupang.com/a/jQw8QLONBk" target="_blank" rel="noopener noreferrer">
         <span class="luck-num" aria-hidden="true">01</span>
         <span class="luck-body"><b>2027 양띠해 양 일러스트 달력</b><small>벽걸이·탁상 겸용 · 판매처 확인 필요</small></span>
@@ -423,6 +482,7 @@
     <button class="btn" id="ghBtn" type="button">궁합 보기</button>
     <div id="ghResult"></div>
   </section>
+  <div class="ad-slot" data-ad-slot="compat-bottom" aria-hidden="true" hidden></div>
 
   <footer>
     <p>연주·월주는 입춘과 절기(태양 황경)를 기준으로 계산하고, 음력은 한국 음력(단기력)으로 변환해요. 풀이는 사주의 정해진 틀(일간·오행·십신·귀인·신살·대운)에 맞춰 자동 조합한 내용으로, 재미와 참고로 봐주세요. 귀인·신살은 학파마다 기준이 조금씩 달라, 각 항목에 어떤 기준으로 찾았는지 함께 표시했어요. 중요한 결정은 본인 판단이 먼저예요.</p>
@@ -447,6 +507,64 @@
 </div>
 <script>
 "use strict";
+/* ================= 광고 슬롯 (기본 꺼짐) =================
+   승인 후 ADS_CONFIG 값만 채우면 자동 활성화돼요.
+   · 애드센스: enabled:true, adsenseClient:"ca-pub-1234567890123456"
+     (자동 광고는 client ID만으로 동작, 위치 수동 광고는 adsenseSlots에 숫자 slot ID 입력)
+   · 카카오 애드핏: enabled:true, adfitUnit:"DAN-xxxxxxxxxxxx"
+   enabled:false 인 동안에는 스크립트 요청 0건 · 빈 박스 0개예요. */
+var ADS_CONFIG = {
+  enabled: false,
+  adsenseClient: "",
+  adsenseSlots: { "result-bottom": "", "compat-bottom": "" },
+  adfitUnit: ""
+};
+var adsInitDone = false;
+function initAdSlots(){
+  if(adsInitDone || !ADS_CONFIG || !ADS_CONFIG.enabled) return;
+  var slots = document.querySelectorAll(".ad-slot[data-ad-slot]");
+  if(!slots.length) return;
+  var client = String(ADS_CONFIG.adsenseClient || "").trim();
+  var adfit = String(ADS_CONFIG.adfitUnit || "").trim();
+  if(/^ca-pub-\d+/.test(client)){
+    adsInitDone = true;
+    if(!document.querySelector("script[data-adsense-loader]")){
+      var s = document.createElement("script");
+      s.async = true;
+      s.setAttribute("data-adsense-loader", "1");
+      s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(client);
+      document.head.appendChild(s);
+    }
+    Array.prototype.forEach.call(slots, function(el){
+      var key = el.getAttribute("data-ad-slot");
+      var slotId = String((ADS_CONFIG.adsenseSlots && ADS_CONFIG.adsenseSlots[key]) || "").trim();
+      if(!slotId) return;
+      el.hidden = false;
+      el.classList.add("active");
+      el.removeAttribute("aria-hidden");
+      el.innerHTML = '<ins class="adsbygoogle" style="display:block" data-ad-client="'+esc(client)+'" data-ad-slot="'+esc(slotId)+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+      try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+    });
+    return;
+  }
+  if(/^DAN-[A-Za-z0-9]+$/.test(adfit)){
+    adsInitDone = true;
+    if(!document.querySelector("script[data-adfit-loader]")){
+      var k = document.createElement("script");
+      k.async = true;
+      k.setAttribute("data-adfit-loader", "1");
+      k.src = "https://t1.daumcdn.net/kas/static/ba.min.js";
+      document.head.appendChild(k);
+    }
+    Array.prototype.forEach.call(slots, function(el){
+      el.hidden = false;
+      el.classList.add("active");
+      el.removeAttribute("aria-hidden");
+      el.innerHTML = '<ins class="kakao_ad_area" style="display:block;width:100%;max-width:320px;margin:0 auto" data-ad-unit="'+esc(adfit)+'" data-ad-width="320" data-ad-height="100"></ins>';
+    });
+  }
+}
 /* ================= 기본 데이터 ================= */
 var STEMS = ["갑","을","병","정","무","기","경","신","임","계"];
 var STEM_HANJA = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
@@ -969,6 +1087,141 @@ function ohExtremes(counts){
     weak:counts.map(function(c,i){return c===min?i:-1;}).filter(function(i){return i>=0;})};
 }
 
+/* ---------- 2027 정미년 한 줄 판정 (연지 관계 포함) ---------- */
+function fortuneYear(){
+  var now = new Date();
+  return (now.getMonth() === 11) ? now.getFullYear()+1 : now.getFullYear();
+}
+var REL_LABEL = {chung:"충(冲)", hyung:"형(刑)", hae:"해(害)", bonmyeong:"본명년", yukhap:"육합(六合)", samhap:"삼합(三合)"};
+var YUKHAP_PAIRS = [[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+var HAE_PAIRS = [[0,7],[1,6],[2,5],[3,4],[8,11],[9,10]];
+var SAMHAP_GROUPS = [[8,0,4],[11,3,7],[2,6,10],[5,9,1]];
+var HYUNG_GROUPS = [[2,5,8],[1,10,7],[0,3]];
+var HYUNG_SELF = [4,6,9,11];
+function branchPairIn(pairs, a, b){
+  return pairs.some(function(p){ return (p[0]===a && p[1]===b) || (p[0]===b && p[1]===a); });
+}
+function yearBranchRelationKeys(yBranch, b){
+  var rels = [];
+  if(yBranch === b) rels.push("bonmyeong");
+  if(((yBranch + 6) % 12) === b) rels.push("chung");
+  var hyung = false;
+  HYUNG_GROUPS.forEach(function(g){
+    if(g.indexOf(yBranch)>=0 && g.indexOf(b)>=0 && yBranch!==b) hyung = true;
+  });
+  if(HYUNG_SELF.indexOf(yBranch)>=0 && yBranch===b) hyung = true;
+  if(hyung) rels.push("hyung");
+  if(branchPairIn(HAE_PAIRS, yBranch, b)) rels.push("hae");
+  if(branchPairIn(YUKHAP_PAIRS, yBranch, b)) rels.push("yukhap");
+  SAMHAP_GROUPS.forEach(function(g){
+    if(g.indexOf(yBranch)>=0 && g.indexOf(b)>=0 && yBranch!==b && rels.indexOf("samhap")<0) rels.push("samhap");
+  });
+  return rels;
+}
+function getYearVerdict(saju, yearP, yearSip){
+  var blocks = [saju.pillars.year, saju.pillars.month, saju.pillars.day];
+  if(saju.pillars.hour) blocks.push(saju.pillars.hour);
+  var order = ["chung","hyung","hae","bonmyeong","yukhap","samhap"];
+  var found = {};
+  blocks.forEach(function(p){
+    yearBranchRelationKeys(yearP.branch, p.branch).forEach(function(k){
+      if(!found[k]) found[k] = [];
+      var ch = BRANCHES[p.branch];
+      if(found[k].indexOf(ch)<0) found[k].push(ch);
+    });
+  });
+  var rels = [];
+  order.forEach(function(k){ if(found[k] && found[k].length) rels.push({key:k, chars:found[k]}); });
+  var base = CARD_YEAR_SHORT[yearSip] || SIPSIN_DESC[yearSip];
+  var headline = base;
+  if(rels.length){
+    var r = rels[0], chs = r.chars.join("·");
+    var clauses = {
+      chung: "연지 "+chs+"와 충(冲), 변화가 크니 유연하게 타면 기회가 커지는 해",
+      hyung: "연지 "+chs+"와 형(刑), 틀을 다지며 내실을 쌓으면 빛이 나는 해",
+      hae: "연지 "+chs+"와 해(害), 작은 오해는 한 번 더 살피면 한결 편해지는 해",
+      bonmyeong: "본명년(本命年), 자기 해인 만큼 새 시작에 힘이 실리는 해",
+      yukhap: "연지 "+chs+"와 육합(六合), 인연과 협력운이 열리는 해",
+      samhap: "연지 "+chs+"와 삼합(三合), 뜻이 맞는 사람과 힘이 모이는 해"
+    };
+    headline = base + ", " + clauses[r.key];
+  }
+  return {headline:headline, rels:rels};
+}
+
+/* ---------- 부족한 오행 맞춤 쿠팡 행운템 (links/index.html 검증 링크만 사용) ---------- */
+var LUCK_DEFAULT = {
+  title: "2027 정미년 행운 챙기기",
+  sub: "붉은 양의 해, 새해 기운을 담은 작은 소품 3가지",
+  items: [
+    {title:"2027 양띠해 양 일러스트 달력", url:"https://link.coupang.com/a/jQw8QLONBk", sub:"벽걸이·탁상 겸용 · 판매처 확인 필요"},
+    {title:"2027 정미년 양 키링", url:"https://link.coupang.com/a/jOvzR6GgTc", sub:"새해 행운 포인트 소품 · 판매처 확인 필요"},
+    {title:"양 무드등 / 오브제", url:"https://link.coupang.com/a/jOvBCoEovd", sub:"새해 분위기 소품 · 판매처 확인 필요"}
+  ]
+};
+var LUCK_BY_OH = [
+  { /* 목 */
+    reason: "초록·생기 있는 기운으로 부족한 목(木)을 채워보세요.",
+    items: [
+      {title:"2027 양띠해 양 일러스트 달력", url:"https://link.coupang.com/a/jQw8QLONBk", sub:"새해 날짜를 채우는 양 일러스트 달력 · 판매처 확인 필요"},
+      {title:"2027 정미년 양 키링", url:"https://link.coupang.com/a/jOvzR6GgTc", sub:"2027 정미년 양 키링으로 새해 행운 포인트 · 판매처 확인 필요"},
+      {title:"자연기화식 오아 가습기", url:"https://link.coupang.com/a/jOkJpUGWNp", sub:"자연기화식 · 오아 OHM-077IV · 건조한 공간에 생기 더하기 · 판매처 확인 필요"}
+    ]
+  },
+  { /* 화 */
+    reason: "붉은빛·따뜻한 기운으로 부족한 화(火)를 채워보세요.",
+    items: [
+      {title:"레드 · 버건디 포인트 소품", url:"https://link.coupang.com/a/jOvQJNVY4q", sub:"붉은·버건디 색 포인트로 화 기운을 더해요 · 판매처 확인 필요"},
+      {title:"알로코리아 2in1 손난로 보조배터리", url:"https://link.coupang.com/a/jQz41K1Sua", sub:"따뜻한 온기의 손난로로 화 기운을 챙겨요 · 판매처 확인 필요"},
+      {title:"양 무드등 / 오브제", url:"https://link.coupang.com/a/jOvBCoEovd", sub:"은은한 불빛 무드등으로 포근한 기운을 더해요 · 판매처 확인 필요"}
+    ]
+  },
+  { /* 토 */
+    reason: "묵직하고 안정적인 기운으로 부족한 토(土)를 채워보세요.",
+    items: [
+      {title:"양 무드등 / 오브제", url:"https://link.coupang.com/a/jOvBCoEovd", sub:"반듯한 오브제로 공간의 중심을 잡아요 · 판매처 확인 필요"},
+      {title:"2027 양띠해 양 일러스트 달력", url:"https://link.coupang.com/a/jQw8QLONBk", sub:"한 해 계획을 담는 달력으로 생활 리듬을 다져요 · 판매처 확인 필요"},
+      {title:"2027 정미년 양 키링", url:"https://link.coupang.com/a/jOvzR6GgTc", sub:"작은 행운 소품으로 안정감을 더해요 · 판매처 확인 필요"}
+    ]
+  },
+  { /* 금 */
+    reason: "단단하고 맑은 기운으로 부족한 금(金)을 채워보세요.",
+    items: [
+      {title:"2027 정미년 양 키링", url:"https://link.coupang.com/a/jOvzR6GgTc", sub:"키링 소품으로 말끔한 기운을 더해요 · 판매처 확인 필요"},
+      {title:"2027 양띠해 양 일러스트 달력", url:"https://link.coupang.com/a/jQw8QLONBk", sub:"정돈된 일정 관리로 규칙적인 기운을 챙겨요 · 판매처 확인 필요"},
+      {title:"양 무드등 / 오브제", url:"https://link.coupang.com/a/jOvBCoEovd", sub:"공간을 정리하는 오브제로 단정한 기운을 더해요 · 판매처 확인 필요"}
+    ]
+  },
+  { /* 수 */
+    reason: "촉촉한 물의 기운으로 부족한 수(水)를 채워보세요.",
+    items: [
+      {title:"미니가습기", url:"https://link.coupang.com/a/jPYOg9jCx2", sub:"책상 위 작은 가습기로 물 기운을 가까이 · 판매처 확인 필요"},
+      {title:"쿠쿠 초음파 가습기", url:"https://link.coupang.com/a/jOkCoHGtVc", sub:"초음파식 · 쿠쿠 CH-GS301FW · 촉촉한 수 기운 채우기 · 판매처 확인 필요"},
+      {title:"양 무드등 / 오브제", url:"https://link.coupang.com/a/jOvBCoEovd", sub:"새해 분위기 소품으로 포근함을 더해요 · 판매처 확인 필요"}
+    ]
+  }
+];
+function renderLuckItems(need, balanced){
+  var titleEl = $("luckTitle"), subEl = $("luckSub"), listEl = $("luckList");
+  if(!titleEl || !subEl || !listEl) return;
+  var conf, title;
+  if(balanced){
+    conf = LUCK_DEFAULT;
+    title = LUCK_DEFAULT.title;
+  } else {
+    conf = LUCK_BY_OH[need] || LUCK_DEFAULT;
+    title = "부족한 " + OH[need] + "(" + OH_HANJA[need] + ") 기운 채우기 · 맞춤 행운템";
+  }
+  titleEl.textContent = title;
+  subEl.textContent = balanced ? LUCK_DEFAULT.sub : conf.reason;
+  listEl.innerHTML = conf.items.map(function(it, idx){
+    return '<a class="luck-item" href="' + it.url + '" target="_blank" rel="noopener noreferrer">'
+      + '<span class="luck-num" aria-hidden="true">0' + (idx+1) + '</span>'
+      + '<span class="luck-body"><b>' + esc(it.title) + '</b><small>' + esc(it.sub) + '</small></span>'
+      + '<span class="luck-arrow" aria-hidden="true">→</span></a>';
+  }).join("");
+}
+
 function renderSaju(saju, name, solarLabel){
   currentSaju = saju; currentName = name; currentLabel = solarLabel;
   var P = saju.pillars, dayStem = P.day.stem;
@@ -981,8 +1234,28 @@ function renderSaju(saju, name, solarLabel){
   var now = new Date();
   var ageNow = now.getFullYear() - saju.input.y;
   var ss = analyzeSinsal(saju);
+  var balanced = (ex.max - ex.min) <= 1;
+  var fYear = fortuneYear();
+  var fIdx = ((fYear-4)%60+60)%60;
+  var fP = pillar(fIdx%10, fIdx%12);
+  var fSip = sipsin(dayStem, fP.stem);
+  var yVerdict = getYearVerdict(saju, fP, fSip);
 
   var html = "";
+  /* --- 상단 2027 정미년 한 줄 판정 + 포토카드 저장 버튼 --- */
+  html += '<section class="verdict-card" aria-label="'+fYear+' '+pillarName(fP)+'년 한 줄 판정">'
+    + '<span class="vb-hanja" aria-hidden="true">'+BRANCH_HANJA[fP.branch]+'</span>'
+    + '<div class="vb-orn" aria-hidden="true">✦ ✦ ✦</div>'
+    + '<p class="vb-kicker">'+fYear+' '+pillarName(fP)+'년('+pillarHanja(fP)+') · '+fSip+'의 해</p>'
+    + '<p class="vb-line">— '+esc(yVerdict.headline)+'</p>'
+    + (yVerdict.rels.length
+        ? '<div class="vb-tags">'+yVerdict.rels.map(function(r){
+            return '<span class="vb-tag">'+REL_LABEL[r.key]+' '+r.chars.join("·")+'</span>';
+          }).join("")+'</div>'
+        : '')
+    + '<button class="btn photo vb-btn" id="cardBtn" type="button">포토카드 저장하기 (9:16)</button>'
+    + '<p class="vb-note">'+fYear+' '+pillarName(fP)+'년 한 줄 판정을 영수증 카드로 저장해 공유해 보세요</p>'
+    + '</section>';
   /* --- 사주팔자 --- */
   html += '<section class="card"><p class="who">'+who+' · '+esc(solarLabel)+' · '+saju.animal+'띠</p>'
     + '<p class="summary-line">'+ilgan.title+' 일간, '+strongNames+' 기운이 강하고 '+weakNames+' 기운을 채우면 균형이 좋아지는 사주예요.</p>'
@@ -1184,10 +1457,12 @@ function renderSaju(saju, name, solarLabel){
     + '<div class="mini"><div class="t">오늘 챙길 것</div><div class="v" style="font-size:15px">'+OH_INFO[luckyOh].habit.split(",")[0]+'</div></div>'
     + '</div></section>';
 
-  /* --- 복사 --- */
-  html += '<div class="copy-row"><button class="btn ghost" id="copyBtn" type="button">결과 텍스트 복사하기</button><button class="btn photo" id="cardBtn" type="button">포토카드 저장하기 (9:16)</button></div>';
+  /* --- 복사 · 하단 보조 링크 --- */
+  html += '<div class="copy-row"><button class="btn ghost" id="copyBtn" type="button">결과 텍스트 복사하기</button>'
+    + '<a class="btn ghost link-btn" href="#luckCard">2027 행운템 · 티스토리 더 보기 ↓</a></div>';
 
   $("result").innerHTML = html;
+  renderLuckItems(ex.weak[0], balanced);
   var cardBtn = $("cardBtn");
   if(cardBtn){ cardBtn.addEventListener("click", function(){ openPhotoCard(); }); }
   var copyBtn = $("copyBtn");
@@ -1957,6 +2232,8 @@ try{
   var r0 = readMainForm();
   if(!r0.error) renderSaju(calcSaju(r0.opt), "", r0.label);
 }catch(e){}
+/* 광고 슬롯: 기본 꺼짐(enabled:false). 승인 후 ADS_CONFIG만 채우면 자동 활성화 */
+try{ initAdSlots(); }catch(e){}
 </script>
 </body>
 </html>
