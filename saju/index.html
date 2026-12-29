@@ -2,6 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-12QV31F2PL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-12QV31F2PL');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
@@ -1464,7 +1472,7 @@ function renderSaju(saju, name, solarLabel){
   $("result").innerHTML = html;
   renderLuckItems(ex.weak[0], balanced);
   var cardBtn = $("cardBtn");
-  if(cardBtn){ cardBtn.addEventListener("click", function(){ openPhotoCard(); }); }
+  if(cardBtn){ cardBtn.addEventListener("click", function(){ if(typeof gtag === "function") gtag("event", "photocard_save", { step: "open" }); openPhotoCard(); }); }
   var copyBtn = $("copyBtn");
   if(copyBtn){
     copyBtn.addEventListener("click", function(){
@@ -2100,6 +2108,7 @@ function downloadCardPng(){
 }
 $("pcSave").addEventListener("click", function(){
   if(!cardDataUrl) return;
+  if(typeof gtag === "function") gtag("event", "photocard_save", { step: "save" });
   var saveBtn = $("pcSave");
   if(cardCanShare && cardShareFile && navigator.share){
     try{
