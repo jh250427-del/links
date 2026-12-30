@@ -846,6 +846,27 @@
 
       search.addEventListener('input', apply);
     })();
+
+    (function () {
+      var usp = new URLSearchParams(location.search);
+      var utm = usp.get('utm_source') || 'direct';
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || typeof gtag !== 'function') return;
+        var sec = a.closest('section');
+        var title = sec && sec.querySelector('.sec-title');
+        var t = a.textContent || '';
+        var sub = a.querySelector('.btn-sub');
+        if (sub) t = t.replace(sub.textContent, ' ' + sub.textContent);
+        gtag('event', 'link_hub_click', {
+          section: title ? title.textContent.trim() : 'footer',
+          category: (sec && sec.getAttribute('data-cat')) || 'none',
+          label: t.replace(/\s*→\s*$/, '').replace(/\s+/g, ' ').trim().slice(0, 40),
+          url: a.href,
+          utm_source: utm
+        });
+      });
+    })();
   </script>
 </body>
 </html>
