@@ -63,33 +63,21 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 22px 20px 18px;
-      text-align: center;
+      overflow: hidden;
       box-shadow: var(--shadow);
     }
-    .avatar {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
+    .hero-banner {
+      display: block;
+      width: 100%;
+      height: auto;
     }
-    .hero h1 {
+    .hero-body {
+      padding: 9px 14px 12px;
+      text-align: center;
+    }
+    .hero-sub {
       margin: 0;
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-    .hero p {
-      margin: 6px 0 0;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
     }
     .helper {
@@ -97,7 +85,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      margin-top: 12px;
+      margin-top: 8px;
       padding: 7px 10px;
       border-radius: 10px;
       background: var(--surface-soft);
@@ -108,11 +96,6 @@
     }
     .helper b {
       color: var(--text);
-      font-weight: 700;
-    }
-    .helper-ico {
-      flex: 0 0 auto;
-      color: var(--accent-text);
       font-weight: 700;
     }
     .aff-note {
@@ -331,12 +314,12 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="avatar">정</div>
-      <h1>각종정보모음</h1>
-      <p>영상 속 제품 링크를 한곳에 모았어요</p>
-      <div class="helper" role="note">
-        <span class="helper-ico" aria-hidden="true">↗</span>
-        <span>안 열리면 <b>↗</b> / <b>⋯</b> → <b>외부 브라우저에서 열기</b></span>
+      <img class="hero-banner" src="banner.jpg" width="1200" height="300" alt="꿀템노트 | 신차·생활꿀템·무료 미니앱" onerror="this.style.display='none'" />
+      <div class="hero-body">
+        <p class="hero-sub">영상 속 제품 링크와 무료 미니앱을 한곳에 모았어요</p>
+        <div class="helper" role="note">
+          <span>안 열리면 <b>↗</b> 또는 <b>⋯</b> → <b>외부 브라우저에서 열기</b></span>
+        </div>
       </div>
     </header>
 
