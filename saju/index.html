@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>사주 봐주는 앱</title>
+<title>신년운세·사주보기</title>
 <style>
   :root{
     --bg:#eceef1; --surface:#ffffff; --surface2:#f4f5f7; --ink:#191c22; --muted:#5d6470;
@@ -283,6 +283,61 @@
   .luck-item .luck-body small{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
   .luck-item .luck-arrow{flex:none;color:var(--gold);font-weight:900;font-size:18px;line-height:1}
   .hub-link{display:block;margin:12px 0 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  /* ---------- 탭 · 토정비결 144괘 ---------- */
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+  .tab{min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--muted);font-size:16px;font-weight:900;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:8px 10px;line-height:1.25}
+  .tab[aria-selected="true"]{background:var(--hero);color:var(--hero-ink);border-color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
+  .tab:active{transform:translateY(1px)}
+  .tab.panel-hidden{display:none}
+  .tab-panel.hidden{display:none}
+  .tj-banner{position:relative;overflow:hidden;margin-bottom:16px;padding:22px 18px 18px;border:1.5px solid rgba(184,134,43,.55);border-radius:20px;background:radial-gradient(circle at 100% 0%,rgba(184,134,43,.18),transparent 55%),linear-gradient(135deg,#fcf7ec 0%,#f6ecd6 55%,#f1e3c2 100%);color:#2b2110;text-align:center}
+  .tj-banner .tj-hanja{position:absolute;right:4px;top:-18px;font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Batang,serif;font-weight:900;font-size:120px;line-height:1;color:rgba(184,134,43,.13);pointer-events:none}
+  .tj-banner .tj-kicker{position:relative;margin:0;font-size:14px;font-weight:900;color:#9c7425;letter-spacing:.01em}
+  .tj-banner .tj-gwae{position:relative;margin:4px 0 0;font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Batang,serif;font-size:40px;font-weight:900;line-height:1.15;color:#241b0d}
+  .tj-banner .tj-name{position:relative;margin:6px 0 0;font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Batang,serif;font-size:21px;font-weight:900;line-height:1.45;color:#2a2010;word-break:keep-all}
+  .tj-banner .tj-key{position:relative;margin:8px auto 0;max-width:27em;font-size:14.5px;line-height:1.6;color:#6f5a32;word-break:keep-all}
+  .tj-who{background:var(--surface2);border-radius:14px;padding:13px 14px;font-size:14.5px;color:var(--muted);margin-bottom:16px;line-height:1.55}
+  .tj-who b{color:var(--ink);font-size:16px}
+  .tj-notes{margin:0 0 14px;padding:10px 13px;border-radius:12px;background:var(--to-bg);color:var(--to);font-size:13.5px;font-weight:700;line-height:1.55}
+  .tj-top{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .tj-tile{border:1.5px solid var(--line);border-radius:16px;background:var(--surface);padding:13px 8px;text-align:center;min-width:0}
+  .tj-tile .tk{display:block;font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--gold)}
+  .tj-tile .tn{display:block;font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Batang,serif;font-size:34px;font-weight:900;line-height:1.2;color:var(--ink)}
+  .tj-tile .tv{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+  .tj-tile .tv b{color:var(--ink)}
+  .tj-body p{margin:0 0 12px;font-size:16px}
+  .tj-body p:last-child{margin-bottom:0}
+  .tj-half{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tj-half .mini{padding:15px}
+  .tj-half .mini .t{font-size:13px;font-weight:900;color:var(--gold);margin-bottom:6px}
+  .tj-half .mini p{margin:0;font-size:14.5px;line-height:1.65}
+  .tj-tip{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+  .tj-tip:last-child{border-bottom:0;padding-bottom:2px}
+  .tj-tip .fname{font-weight:900;font-size:15.5px;color:var(--ink);margin-bottom:3px}
+  .tj-tip p{margin:0;font-size:15px;color:var(--muted);line-height:1.65}
+  .tj-months{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+  .tj-mrow{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);align-items:start}
+  .tj-mrow:last-child{border-bottom:0}
+  .tj-mm{font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Batang,serif;font-size:15px;font-weight:900;color:var(--gold);white-space:nowrap;padding-top:1px}
+  .tj-mrow p{margin:0;font-size:14.5px;line-height:1.6}
+  .tj-calc{margin-top:16px;border:1px dashed var(--line);border-radius:16px;padding:0 16px;background:var(--surface2)}
+  .tj-calc summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:900;font-size:14.5px;color:var(--muted);list-style:none}
+  .tj-calc summary::-webkit-details-marker{display:none}
+  .tj-calc summary::after{content:"＋";margin-left:auto;color:var(--gold);font-weight:900}
+  .tj-calc[open] summary::after{content:"－"}
+  .tj-calc-note{margin:0 0 10px;font-size:13px;line-height:1.6;color:var(--muted)}
+  .tj-steps{list-style:none;margin:0;padding:0 0 12px}
+  .tj-steps li{padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6;word-break:keep-all}
+  .tj-steps b{display:block;font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.04em}
+  .tj-steps b.in{display:inline;font-size:inherit;color:var(--ink);letter-spacing:0}
+  .tj-monthnote{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+  @media (prefers-color-scheme: dark){
+    .tj-banner{border-color:rgba(217,169,79,.55);background:radial-gradient(circle at 100% 0%,rgba(217,169,79,.22),transparent 55%),linear-gradient(135deg,#2b2417 0%,#241d11 55%,#1d170d 100%);color:#f3e9d5}
+    .tj-banner .tj-hanja{color:rgba(217,169,79,.16)}
+    .tj-banner .tj-kicker{color:#e3b965}
+    .tj-banner .tj-gwae,.tj-banner .tj-name{color:#fbf3e2}
+    .tj-banner .tj-key{color:#c2b08c}
+  }
   @media (max-width:560px){
     .hero h1{font-size:26px}
     .hero .big-hanja{font-size:120px;top:-22px}
@@ -298,6 +353,12 @@
     .oh-row{grid-template-columns:56px 1fr 46px;gap:9px}
     .vb-line{font-size:18px}
     .verdict-card .vb-hanja{font-size:92px;top:-10px}
+    .tj-banner .tj-gwae{font-size:34px}
+    .tj-banner .tj-name{font-size:19px}
+    .tj-banner .tj-hanja{font-size:92px;top:-10px}
+    .tj-half{grid-template-columns:1fr}
+    .tj-tile .tn{font-size:29px}
+    .tj-tile .tv{font-size:11.5px}
   }
   @media (prefers-reduced-motion:reduce){
     .bar i{transition:none}
@@ -320,8 +381,8 @@
 <div class="wrap">
   <header class="hero">
     <div class="big-hanja" aria-hidden="true">四柱</div>
-    <h1>사주 봐주는 앱</h1>
-    <p>생년월일시를 넣으면 만세력으로 사주팔자를 뽑고, 오행 분포와 귀인·신살부터 대운·오늘의 운세·궁합까지 한 번에 풀어드려요.</p>
+    <h1>신년운세·사주보기</h1>
+    <p>생년월일시를 넣으면 만세력으로 사주팔자를 뽑고, 오행 분포·귀인·신살·대운·오늘의 운세·궁합과 2027 정미년 토정비결 144괘까지 한 번에 풀어드려요.</p>
     <div class="ohaeng-dots" aria-hidden="true">
       <span><i style="background:#3fbf7f"></i>목 木</span>
       <span><i style="background:#f0705f"></i>화 火</span>
@@ -331,7 +392,7 @@
     </div>
   </header>
 
-  <section class="card" aria-label="생년월일시 입력">
+  <section class="card" id="mainFormCard" aria-label="생년월일시 입력">
     <h2>내 사주 보기</h2>
     <p class="sub">태어난 날짜와 시간을 넣어주세요. 시간은 시주를 정하는 데 쓰여요.</p>
     <div class="err" id="formErr" role="alert"></div>
@@ -408,6 +469,12 @@
     <button class="btn" id="goBtn" type="button">사주 보기</button>
   </section>
 
+  <nav class="tabs" role="tablist" aria-label="신년운세·사주보기 메뉴">
+    <button type="button" class="tab" id="tab-saju" role="tab" aria-selected="true" aria-controls="panel-saju">사주 풀이</button>
+    <button type="button" class="tab" id="tab-tojeong" role="tab" aria-selected="false" aria-controls="panel-tojeong">토정비결 144괘</button>
+  </nav>
+
+  <div id="panel-saju" class="tab-panel" role="tabpanel" aria-labelledby="tab-saju">
   <div class="example-note show" id="exampleNote">아래는 예시 사주예요. 위 칸에 본인 생년월일시를 넣고 다시 눌러보세요.</div>
 
   <div id="result"></div>
@@ -491,9 +558,15 @@
     <div id="ghResult"></div>
   </section>
   <div class="ad-slot" data-ad-slot="compat-bottom" aria-hidden="true" hidden></div>
+  </div><!-- /panel-saju -->
+
+  <div id="panel-tojeong" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-tojeong">
+    <div id="tjResult"></div>
+  </div>
 
   <footer>
     <p>연주·월주는 입춘과 절기(태양 황경)를 기준으로 계산하고, 음력은 한국 음력(단기력)으로 변환해요. 풀이는 사주의 정해진 틀(일간·오행·십신·귀인·신살·대운)에 맞춰 자동 조합한 내용으로, 재미와 참고로 봐주세요. 귀인·신살은 학파마다 기준이 조금씩 달라, 각 항목에 어떤 기준으로 찾았는지 함께 표시했어요. 중요한 결정은 본인 판단이 먼저예요.</p>
+    <p>토정비결은 2027 정미년(丁未) 기준으로 한국천문연구원 음력(1900~2050년)과 세는 나이로 셈했어요. 윤달생은 평달, 작은달의 30일생은 그믐 기준이며, 괘 풀이는 전통 작괘법에 맞춘 자체 해설이에요. 재미로 보는 전통 운세로 가볍게 봐주세요.</p>
   </footer>
 </div>
 
@@ -513,6 +586,621 @@
     <p class="pc-hint ios hidden" id="pcHintIos">📱 아이폰은 카드를 길게 눌러 <b>[사진에 저장]</b> 하거나 위 공유 시트에서 <b>[이미지 저장]</b>을 누르세요!</p>
   </div>
 </div>
+<script id="tojeong-engine">
+/* =====================================================================
+   토정비결 144괘 — 오프라인 계산 엔진 + 자체 해설
+   · 대상 연도: 2027 정미년(丁未) 고정
+   · 계산: 전통 작괘법
+       상괘 = (세는 나이 + 태세수) % 8   (0 → 8)
+       중괘 = (2027년 그 음력 달의 날수 + 월건수) % 6 (0 → 6)
+       하괘 = (음력 생일 + 2027년 그 음력 날의 일진수) % 3 (0 → 3)
+   · 음력: 한국천문연구원 음력 자료(1900~2050) 내장
+   · 해설: 상괘 8 · 중괘 6 · 하괘 3의 조합을 자체 한국어로 풀이
+   ===================================================================== */
+(function(root){
+'use strict';
+
+/* ---------- 한국천문연구원 음력 데이터 (1900~2050) ----------
+   연도별 32비트 값: [12~15] 윤달, [0~12] 평달 길이(1=30일),
+   [16] 윤달 길이, [17~25] 그 해 음력 일수, [30] 양력 윤년 */
+var TJ_LUNAR_Y0 = 1900;
+var TJ_LUNAR_DATA = [0x830084bd,0x82c404ae,0x82c60a57,0x82fe554d,0xc2c40d26,0x82c60d95,0x83014655,0x82c4056a,0xc2c609ad,0x8300255d,
+0x82c404ae,0x83006a5b,0xc2c40a4d,0x82c40d25,0x83005da9,0x82c60b55,0xc2c4056a,0x83002ada,0x82c6095d,0x830074bb,
+0xc2c4049b,0x82c40a4b,0x83005b4b,0x82c406a9,0xc2c40ad4,0x83024bb5,0x82c402b6,0x82c6095b,0xc3002537,0x82c40497,
+0x82fe6656,0x82c40e4a,0xc2c60ea5,0x830156a9,0x82c605b5,0x82c402b6,0xc30138ae,0x82c4092e,0x83017c8d,0x82c40c95,
+0xc2c40d4a,0x83016d8a,0x82c60b69,0x82c6056d,0xc301425b,0x82c4025d,0x82c4092d,0x83002d2b,0xc2c40a95,0x83007d55,
+0x82c40b4a,0x82c60b55,0xc3015555,0x82c604db,0x82c4025b,0x83013857,0xc2c4052b,0x83008a9b,0x82c40695,0x82c406aa,
+0xc3006aea,0x82c60ab5,0x82c404b6,0x83004aae,0xc2c60a57,0x82c40527,0x82fe3726,0x82c60d95,0xc30076b5,0x82c4056a,
+0x82c609ad,0x830054dd,0xc2c404ae,0x82c40a4e,0x83004d4d,0x82c40d25,0xc3008d59,0x82c40b54,0x82c60d6a,0x8301695a,
+0xc2c6095b,0x82c4049b,0x83004a9b,0x82c40a4b,0xc300ab27,0x82c406a5,0x82c406d4,0x83026b75,0xc2c402b6,0x82c6095b,
+0x830054b7,0x82c40497,0xc2c4064b,0x82fe374a,0x82c60ea5,0x830086d9,0xc2c605ad,0x82c402b6,0x8300596e,0x82c4092e,
+0xc2c40c96,0x83004e95,0x82c40d4a,0x82c60da5,0xc3002755,0x82c4056c,0x83027abb,0x82c4025d,0xc2c4092d,0x83005cab,
+0x82c40a95,0x82c40b4a,0xc3013b4a,0x82c60b55,0x8300955d,0x82c404ba,0xc2c60a5b,0x83005557,0x82c4052b,0x82c40a95,
+0xc3004b95,0x82c406aa,0x82c60ad5,0x830026b5,0xc2c404b6,0x83006a6e,0x82c60a57,0x82c40527,0xc2fe56a6,0x82c60d93,
+0x82c405aa,0x83003b6a,0xc2c6096d,0x8300b4af,0x82c404ae,0x82c40a4d,0xc3016d0d,0x82c40d25,0x82c40d52,0x83005dd4,
+0xc2c60b6a,0x82c6096d,0x8300255b,0x82c4049b,0xc3007a57,0x82c40a4b,0x82c40b25,0x83015b25,0xc2c406d4,0x82c60ada,
+0x830138b6];
+
+var TARGET_YEAR = 2027;
+var TARGET_GANJI = '정미';
+var TARGET_GANJI_HANJA = '丁未';
+
+/* 선천수 · 중천수 */
+var SC_STEM = [9,8,7,6,5,9,8,7,6,5];       /* 갑기9 을경8 병신7 정임6 무계5 */
+var SC_BRANCH = [9,8,7,6,5,4,9,8,7,6,5,4]; /* 자오9 축미8 인신7 묘유6 진술5 사해4 */
+var MC_STEM = [11,10,9,8,7,11,10,9,8,7];   /* 갑기11 을경10 병신9 정임8 무계7 */
+var MC_BRANCH = [9,11,8,8,11,7,7,11,10,10,11,9]; /* 자9 축11 인8 묘8 진11 사7 오7 미11 신10 유10 술11 해9 */
+
+var STEMS = ['갑','을','병','정','무','기','경','신','임','계'];
+var STEMS_H = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+var BRANCHES = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+var BRANCHES_H = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+var ANIMALS = ['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+
+function ldata(y){ if(y<TJ_LUNAR_Y0 || y>=TJ_LUNAR_Y0+TJ_LUNAR_DATA.length) return 0; return TJ_LUNAR_DATA[y-TJ_LUNAR_Y0]; }
+function leapMonthOf(y){ return (ldata(y)>>12)&15; }
+function lunarYearDays(y){ return (ldata(y)>>17)&511; }
+function lunarMonthDays(y,m,isLeap){
+  var d=ldata(y);
+  if(isLeap) return ((d>>16)&1)?30:29;
+  return ((d>>(12-m))&1)?30:29;
+}
+function isLeapSolar(y){ return ((ldata(y)>>30)&1)>0; }
+var SOLAR_MD=[31,28,31,30,31,30,31,31,30,31,30,31];
+function solarMonthDays(y,m){ if(m===2) return isLeapSolar(y)?29:28; return SOLAR_MD[m-1]; }
+
+/* 0-based day indexes. lunar 1900-01-01 == solar 1900-01-31 (offset 30일) */
+var LUNAR_SOLAR_OFFSET = 30;
+function lunarIndex(y,m,d,isLeap){
+  var n=0, yy, mm;
+  for(yy=TJ_LUNAR_Y0; yy<y; yy++) n+=lunarYearDays(yy);
+  var lp=leapMonthOf(y);
+  for(mm=1; mm<m; mm++){
+    n+=lunarMonthDays(y,mm,false);
+    if(lp===mm) n+=lunarMonthDays(y,mm,true);
+  }
+  if(isLeap && lp===m) n+=lunarMonthDays(y,m,false);
+  return n + (d-1);
+}
+function solarIndex(y,m,d){
+  var n=0, yy, mm;
+  for(yy=TJ_LUNAR_Y0; yy<y; yy++) n+=(isLeapSolar(yy)?366:365);
+  for(mm=1; mm<m; mm++) n+=solarMonthDays(y,mm);
+  return n + (d-1);
+}
+function solarFromIndex(n){
+  var yy=TJ_LUNAR_Y0, yd, mm, md;
+  while(true){ yd=isLeapSolar(yy)?366:365; if(n<yd) break; n-=yd; yy++; }
+  mm=1;
+  while(true){ md=solarMonthDays(yy,mm); if(n<md) break; n-=md; mm++; }
+  return {y:yy,m:mm,d:n+1};
+}
+function lunarToSolar(y,m,d,isLeap){
+  if(y<TJ_LUNAR_Y0 || y>2050 || m<1 || m>12) return null;
+  if(isLeap && leapMonthOf(y)!==m) return null;
+  var maxD = isLeap ? lunarMonthDays(y,m,true) : lunarMonthDays(y,m,false);
+  if(d<1 || d>maxD) return null;
+  return solarFromIndex(lunarIndex(y,m,d,isLeap) + LUNAR_SOLAR_OFFSET);
+}
+function solarToLunar(y,m,d){
+  if(y<TJ_LUNAR_Y0 || y>2050 || m<1 || m>12 || d<1 || d>solarMonthDays(y,m)) return null;
+  var si=solarIndex(y,m,d);
+  var li=si - LUNAR_SOLAR_OFFSET; /* relative to lunar 1900-01-01 */
+  if(li<0) return null;
+  var yy=TJ_LUNAR_Y0, yd, lp, mm, cd, ld;
+  while(true){ yd=lunarYearDays(yy); if(li<yd) break; li-=yd; yy++; }
+  lp=leapMonthOf(yy);
+  for(mm=1; mm<=12; mm++){
+    cd=lunarMonthDays(yy,mm,false);
+    if(li<cd) return {y:yy,m:mm,d:li+1,leap:false};
+    li-=cd;
+    if(lp===mm){
+      ld=lunarMonthDays(yy,mm,true);
+      if(li<ld) return {y:yy,m:mm,d:li+1,leap:true};
+      li-=ld;
+    }
+  }
+  return null;
+}
+
+/* ---------- 간지 · 수리 ---------- */
+function yearGanjiIndex(y){ return ((y-4)%60+60)%60; }
+function yearStem(y){ return yearGanjiIndex(y)%10; }
+function yearBranch(y){ return yearGanjiIndex(y)%12; }
+function taeNum(y){ return MC_STEM[yearStem(y)] + MC_BRANCH[yearBranch(y)]; }
+function monthGanji(y,m){ /* 월두법: 정월 인월, 음력 달 번호 기준 */
+  var start=[2,4,6,8,0][yearStem(y)%5];
+  return {stem:(start+(m-1))%10, branch:(m+1)%12};
+}
+function gangjiName(s,b){ return STEMS[s]+BRANCHES[b]; }
+function gangjiHanja(s,b){ return STEMS_H[s]+BRANCHES_H[b]; }
+function monthNum(y,m){ var g=monthGanji(y,m); return SC_STEM[g.stem]+SC_BRANCH[g.branch]; }
+function dayGanjiIndex(y,m,d){
+  var days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(2000,0,1))/86400000);
+  return ((days+54)%60+60)%60;
+}
+function dayNum(y,m,d){
+  var i=dayGanjiIndex(y,m,d);
+  return SC_STEM[i%10] + MC_BRANCH[i%12];
+}
+
+/* ---------- 2027년 음력 달 정보 ---------- */
+var MONTH_INFO = (function(){
+  var arr=[];
+  for(var m=1;m<=12;m++){
+    var g=monthGanji(TARGET_YEAR,m);
+    var first=lunarToSolar(TARGET_YEAR,m,1,false);
+    var nm = (m<12) ? m+1 : 1;
+    var ny = (m<12) ? TARGET_YEAR : TARGET_YEAR+1;
+    var next=lunarToSolar(ny,nm,1,false);
+    var days=Math.round((Date.UTC(next.y,next.m-1,next.d)-Date.UTC(first.y,first.m-1,first.d))/86400000);
+    arr.push({m:m, stem:g.stem, branch:g.branch, name:gangjiName(g.stem,g.branch), hanja:gangjiHanja(g.stem,g.branch),
+      num:SC_STEM[g.stem]+SC_BRANCH[g.branch], days:days, firstSolar:first});
+  }
+  return arr;
+})();
+function monthInfo(m){ return MONTH_INFO[m-1]; }
+
+/* ---------- 괘 계산 ---------- */
+function calcFromLunar(ly,lm,ld,isLeap){
+  if(ly<TJ_LUNAR_Y0 || ly>2050) return {ok:false, error:'음력 생년은 1900~2050년 사이만 계산할 수 있어요.'};
+  if(lm<1 || lm>12) return {ok:false, error:'음력 생월을 확인해 주세요.'};
+  var realLeap = !!(isLeap && leapMonthOf(ly)===lm);
+  var bMonthDays = lunarMonthDays(ly,lm,realLeap);
+  if(ld<1 || ld>bMonthDays) return {ok:false, error:'그 해 음력 달에 없는 날짜예요.'};
+  var lunarBirth = {y:ly, m:lm, d:ld, leap:realLeap};
+  var solarBirth = lunarToSolar(ly,lm,ld,realLeap);
+  if(!solarBirth) return {ok:false, error:'음력 날짜를 양력으로 바꾸지 못했어요.'};
+
+  /* 윤달생은 같은 번호의 평달로 계산 */
+  var useMonth = lm;
+  var age = TARGET_YEAR - ly + 1;
+  var ts = taeNum(TARGET_YEAR);
+  var sang = ((age + ts - 1) % 8) + 1;
+
+  var mi = monthInfo(useMonth);
+  var jung = ((mi.days + mi.num - 1) % 6) + 1;
+
+  /* 2027년 그 음력 달의 같은 날(그 달이 짧으면 그믐으로) */
+  var useDay = ld;
+  var clamped = false;
+  if(useDay > mi.days){ useDay = mi.days; clamped = true; }
+  var daySolar = lunarToSolar(TARGET_YEAR, useMonth, useDay, false);
+  var dgi = dayGanjiIndex(daySolar.y, daySolar.m, daySolar.d);
+  var dStem = dgi%10, dBranch = dgi%12;
+  var dn = SC_STEM[dStem] + MC_BRANCH[dBranch];
+  var ha = ((useDay + dn - 1) % 3) + 1;
+
+  var gwae = sang*100 + jung*10 + ha;
+
+  var notes=[];
+  if(realLeap) notes.push('윤달에 태어나셨어요. 전통 방식대로 같은 번호의 평달('+useMonth+'월)로 계산했어요.');
+  if(clamped) notes.push(TARGET_YEAR+'년 음력 '+useMonth+'월은 '+mi.days+'일까지라, 생일을 그믐('+mi.days+'일)로 계산했어요.');
+  if(ly>TARGET_YEAR) notes.push('태어난 해가 '+TARGET_YEAR+'년보다 뒤라 세는 나이를 1세로 맞추어 계산했어요.');
+
+  return {
+    ok:true,
+    targetYear:TARGET_YEAR,
+    lunarBirth:lunarBirth,
+    solarBirth:solarBirth,
+    usedMonth:useMonth,
+    age:age,
+    tae: { stem:yearStem(TARGET_YEAR), branch:yearBranch(TARGET_YEAR), stemNum:MC_STEM[yearStem(TARGET_YEAR)], branchNum:MC_BRANCH[yearBranch(TARGET_YEAR)], num:ts },
+    month: { m:useMonth, stem:mi.stem, branch:mi.branch, name:mi.name, hanja:mi.hanja,
+             stemNum:SC_STEM[mi.stem], branchNum:SC_BRANCH[mi.branch], num:mi.num, days:mi.days },
+    day: { solar:daySolar, usedDay:useDay, stem:dStem, branch:dBranch,
+           name:gangjiName(dStem,dBranch), hanja:gangjiHanja(dStem,dBranch),
+           stemNum:SC_STEM[dStem], branchNum:MC_BRANCH[dBranch], num:dn },
+    sang:sang, jung:jung, ha:ha, gwae:gwae,
+    notes:notes
+  };
+}
+function calcFromSolar(y,m,d){
+  var lb = solarToLunar(y,m,d);
+  if(!lb) return {ok:false, error:'음력 변환은 1900년 1월 31일 ~ 2050년 12월 31일생까지 지원해요.'};
+  return calcFromLunar(lb.y, lb.m, lb.d, lb.leap);
+}
+
+/* =====================================================================
+   자체 해설 데이터
+   ===================================================================== */
+var SANG = {
+ 1:{name:'건', hanja:'乾', sym:'☰', el:'금', title:'맑은 하늘', key:'높이 뜨는 기운',
+    general:'하늘의 기운이 높이 떠오르는 해입니다. 스스로 방향을 정하고 앞장서는 힘이 좋아지며, 맡은 일에서 이름을 드러낼 기회가 생겨요. 다만 기세가 앞서 주변의 속도를 놓치지 않도록 한 박자 쉬어 가며 살피면 더 단단해집니다.'},
+ 2:{name:'태', hanja:'兌', sym:'☱', el:'금', title:'잔잔한 연못', key:'기쁨과 소통의 기운',
+    general:'잔잔한 연못에 물빛이 맑게 비치는 해입니다. 사람과 어울려 기쁨을 나누는 자리가 늘고, 부드러운 말투가 좋은 인연을 불러와요. 즐거움에 한껏 기울기보다는 남는 것을 차분히 챙겨 두면 기쁨이 오래갑니다.'},
+ 3:{name:'이', hanja:'離', sym:'☲', el:'화', title:'환한 불빛', key:'밝힘과 표현의 기운',
+    general:'환한 불빛처럼 주위를 밝히는 해입니다. 표현력과 눈에 띄는 재능이 살아나고, 배우고 알리는 일에서 성과가 보이기 쉬워요. 불은 곁을 밝히지만 가까이하면 뜨겁듯, 흥분과 성급함만 한 걸음 눌러 두면 빛이 더 오래갑니다.'},
+ 4:{name:'진', hanja:'震', sym:'☳', el:'목', title:'우렛소리', key:'시작과 변화의 기운',
+    general:'봄날의 우레처럼 새 일이 움직이는 해입니다. 오래 미뤄 둔 일에 변화가 생기고, 내딛는 용기가 필요한 순간이 찾아와요. 첫걸음이 빠른 만큼 준비와 확인을 곁들이면 움직임이 오래 이어집니다.'},
+ 5:{name:'손', hanja:'巽', sym:'☴', el:'목', title:'부드러운 바람', key:'순응과 소통의 기운',
+    general:'나뭇잎을 스치는 바람처럼 부드럽게 스며드는 해입니다. 딱딱하게 밀기보다 흐름을 타고 소통할 때 일이 수월하게 풀리고, 작은 아이디어가 길을 찾아요. 바람이 방향을 바꾸듯 유연함은 장점이지만, 중심을 잃고 흔들리지 않게 기준을 적어 두면 좋습니다.'},
+ 6:{name:'감', hanja:'坎', sym:'☵', el:'수', title:'깊은 물결', key:'지혜와 굽이침의 기운',
+    general:'깊은 물결이 굽이굽이 흐르는 해입니다. 한눈에 보이지 않는 어려움이 지나가지만, 그 안에서 지혜와 감각이 자라고 문제를 풀어 내는 힘이 강해져요. 서두르지 않고 물길처럼 돌아가면 결국 바다에 닿습니다.'},
+ 7:{name:'간', hanja:'艮', sym:'☶', el:'토', title:'우뚝한 산', key:'멈춤과 다짐의 기운',
+    general:'우뚝한 산처럼 멈추어 설 줄 아는 해입니다. 바쁜 흐름 속에서 중심을 지키고, 지금의 자리를 단단히 다지는 데 힘이 실려요. 멈춤이 정체가 아니라 다음 걸음을 위한 준비라는 점을 기억하면 좋습니다.'},
+ 8:{name:'곤', hanja:'坤', sym:'☷', el:'토', title:'너른 들판', key:'포용과 축적의 기운',
+    general:'만물을 품는 너른 들판 같은 해입니다. 포용하고 돌보는 힘이 커지며, 차곡차곡 쌓아 온 것이 뿌리를 내려요. 땅이 서두르지 않듯 오늘의 수고를 묵묵히 이어 가면 가을의 결실이 넉넉해집니다.'}
+};
+
+var JUNG = {
+ 1:{name:'발아', hanja:'發芽', title:'싹트는',
+    general:'씨앗이 흙을 뚫고 싹을 올리는 때입니다. 아직 크지 않아도 첫걸음을 떼는 일 자체가 올해의 복이 되어요. 눈에 띄는 성과보다 시작한 것을 꾸준히 돌보는 데 마음을 두면 좋습니다.',
+    tips:{
+      wealth:'큰 수익보다 씨앗 돈이 필요한 때예요. 저축을 새로 시작하거나 적은 금액이라도 꾸준히 모아 보세요.',
+      work:'새 업무나 배움을 시작하기 좋아요. 결과보다 과정을 기록해 두면 두고두고 힘이 됩니다.',
+      health:'작은 습관이 한 해를 좌우해요. 아침 물 한 잔과 저녁 산책처럼 쉽게 지킬 수 있는 것부터 시작하세요.',
+      rel:'새 얼굴에 먼저 손을 내미는 것이 좋아요. 한 번의 인사가 귀한 인연의 씨앗이 됩니다.'}},
+ 2:{name:'성장', hanja:'成長', title:'길게 뻗는',
+    general:'줄기가 길게 뻗으며 잎을 키우는 때입니다. 배움과 관계의 폭이 넓어지고, 노력한 만큼 가능성이 커져요. 손에 잡히는 것이 늘어나는 만큼 우선순위를 정해 두면 힘이 흩어지지 않습니다.',
+    tips:{
+      wealth:'수입이 자라는 만큼 지출도 자라요. 들어오는 돈의 일부를 먼저 떼어 놓는 규칙을 만드세요.',
+      work:'맡은 일이 넓어지고 실력이 보이기 시작해요. 배운 것을 동료와 나누면 성장이 빨라집니다.',
+      health:'활동량이 느는 시기예요. 운동을 시작하면 무리하지 말고 주 2~3회로 나눠 하세요.',
+      rel:'관계의 폭이 넓어져요. 모임을 피하지 말고, 소개로 이어진 인연을 소중히 하세요.'}},
+ 3:{name:'무성', hanja:'茂盛', title:'한껏 피어나는',
+    general:'가지마다 꽃이 한껏 피어 주위가 밝아지는 때입니다. 주목받고 인정받기 쉬우며, 그동안 쌓은 실력이 드러나요. 다만 정점의 기세에 취해 과욕을 부리면 흐름이 흔들리니, 속도를 반 걸음만 늦추면 좋습니다.',
+    tips:{
+      wealth:'벌기 쉬운 해일수록 새는 돈을 조심하세요. 큰 지출은 하루 묵혀 두고 결정하면 좋습니다.',
+      work:'주목받고 성과가 드러나요. 겸손한 태도를 잃지 않으면 좋은 평판이 오래갑니다.',
+      health:'의욕이 앞서 몸이 지치기 쉬워요. 늦은 밤과 과음·과식을 줄이고 잠을 충분히 자세요.',
+      rel:'인기가 따르지만 시샘도 함께 올 수 있어요. 말을 곱게 하고 비밀은 지키세요.'}},
+ 4:{name:'결실', hanja:'結實', title:'알차게 여무는',
+    general:'꽃이 지고 열매가 알차게 여무는 때입니다. 미뤄 둔 일이 결론에 닿고, 노력의 대가가 눈에 보이기 시작해요. 거두어들일 때 욕심내지 않고 챙길 것과 놓을 것을 분명히 하면 결실이 오래갑니다.',
+    tips:{
+      wealth:'거둘 때가 왔어요. 성과를 챙기고 세금·정산·서류를 꼼꼼히 확인하세요.',
+      work:'노력의 결실이 눈에 보여요. 승진·계약·평가에 좋고, 다음 목표를 적어 두면 흐름이 이어집니다.',
+      health:'성취 뒤의 피로를 살펴야 해요. 일정 사이에 휴식을 미리 넣어 두세요.',
+      rel:'고마움을 표현하기 좋은 해예요. 도와준 사람에게 먼저 감사와 선물을 전해 보세요.'}},
+ 5:{name:'갈무리', hanja:'藏', title:'차분히 가다듬는',
+    general:'겨울 들판처럼 조용히 거두어들이는 때입니다. 밖으로 벌이기보다 안을 정리하고, 들어온 것을 지키고 다지는 데 힘이 실려요. 잠시 멈춘 듯해도 실은 다음 해를 위한 단단한 저장이 이루어집니다.',
+    tips:{
+      wealth:'모으고 지키기 좋은 때예요. 저축·적금·정산을 점검하고 불필요한 구독과 지출을 정리하세요.',
+      work:'새로 벌이기보다 마무리와 정리가 중요해요. 기록을 정리하고 내년 계획을 조용히 세우세요.',
+      health:'쉬는 것이 처방이 되는 해예요. 잠을 넉넉히 자고 몸을 따뜻하게 해 주세요.',
+      rel:'곁에 남는 소수와 깊게 지내기 좋아요. 소중한 사람에게 시간을 쓰세요.'}},
+ 6:{name:'회환', hanja:'回還', title:'새로 돌아서는',
+    general:'한 바퀴를 돌아 다시 출발점에 서는 때입니다. 낯선 전환이 찾아오거나 묵은 것을 내려놓게 되며, 그 끝에 새 길이 열려요. 뒤돌아보되 머물지 말고, 작은 습관 하나부터 새로 시작하면 좋습니다.',
+    tips:{
+      wealth:'묵은 계획을 정리하고 새 방식을 시작하기 좋아요. 지출 구조를 바꾸면 이듬해가 가벼워집니다.',
+      work:'이직·전환·재도전을 생각하기 좋은 때예요. 작은 시험을 먼저 해 보고 움직이세요.',
+      health:'생활 리듬을 새로 짜는 때예요. 나쁜 습관 하나를 끊고 가벼운 운동을 새로 시작하세요.',
+      rel:'오래된 인연이 되돌아오거나 새 인연이 낯설게 다가와요. 열린 마음으로 맞이하세요.'}}
+};
+
+var HA = {
+ 1:{name:'인연', hanja:'人', key:'사람과 인연이 열쇠',
+    general:'사람이 올해의 열쇠입니다. 누구를 만나고 어떤 말을 나누느냐에 따라 한 해의 빛이 달라져요. 귀한 인연은 가까이, 지치는 인연은 조용히 거리를 두는 지혜가 필요합니다.',
+    extra:'이 해에는 사람을 잘 만나는 것이 곧 복이에요. 진심을 다해 귀인을 곁에 두세요.'},
+ 2:{name:'재물', hanja:'財', key:'일과 재물이 열쇠',
+    general:'손에 쥔 것이 올해의 열쇠입니다. 일의 성과와 수입·지출의 흐름이 한 해를 움직이니, 벌이보다 관리가 더 중요해지는 해예요. 계획을 적어 두고 지출을 살피면 마음이 편해집니다.',
+    extra:'이 해에는 돈의 흐름을 눈으로 보는 습관이 중요해요. 가계부나 통장 정리로 확인하세요.'},
+ 3:{name:'건강', hanja:'身', key:'몸과 마음이 열쇠',
+    general:'몸과 마음이 올해의 열쇠입니다. 컨디션이 좋을 때 기회를 잡고, 피로가 쌓이면 쉬어 가는 것이 무엇보다 중요해요. 잠과 식사, 걷기 같은 기본을 지키는 것이 가장 큰 재주가 됩니다.',
+    extra:'이 해에는 몸의 신호를 먼저 듣는 것이 중요해요. 잠과 식사, 걷기를 기본으로 지키세요.'}
+};
+
+/* ---------- 상괘(8) × 중괘(6) : 올해의 장면 (48) ---------- */
+var SCENE = [
+ ['높이 뜨는 기운이 막 트려고 하니, 큰 꿈을 작게 쪼개 첫 단추를 끼우기 좋습니다.',
+  '하늘을 향해 가지를 뻗는 해가 되니, 맡은 일을 넓히고 이름을 알리기 좋습니다.',
+  '기세가 한껏 높이 솟는 해라, 주목받는 자리에서 빛나되 과신은 경계해야 합니다.',
+  '높은 곳에서 열매를 거두는 해라, 그동안 쌓은 노력이 마침내 어엿한 결실로 돌아옵니다.',
+  '하늘이 맑게 가라앉는 해라, 화려함보다 내실을 다지고 지위를 단단히 지켜야 합니다.',
+  '해가 한 바퀴 돌아 다시 솟는 해라, 자리를 옮기거나 새 역할을 맡기 좋은 때가 옵니다.'],
+ ['연못에 새 물결이 이는 해라, 반가운 만남과 작은 즐거움이 씨앗처럼 돋습니다.',
+  '잔잔한 연못에 사람이 모여드는 해라, 말과 웃음이 인연을 넓혀 줍니다.',
+  '물빛이 한껏 환한 해라, 즐거운 자리가 잦고 인기가 따르지만 흥청망청만 조심하면 됩니다.',
+  '기쁨이 알차게 여무는 해라, 나눈 웃음이 신뢰와 결실로 돌아옵니다.',
+  '연못이 조용히 깊어지는 해라, 화려한 모임보다 곁을 지키는 사람을 돌보기 좋습니다.',
+  '물이 다시 밝게 고이는 해라, 낯설었던 관계가 편안하게 이어지고 오랜 인연이 돌아옵니다.'],
+ ['불씨가 막 지펴지는 해라, 배우고자 하는 마음과 표현의 재능이 싹트기 시작합니다.',
+  '불빛이 점점 환해지는 해라, 재능을 드러내고 알리는 일에서 성과가 자랍니다.',
+  '한낮의 불빛처럼 밝은 해라, 눈에 띄는 성과와 명성이 따르되 열정의 온도 조절이 필요합니다.',
+  '타오르던 불이 열매를 익히는 해라, 재능이 실제 성과와 인정으로 이어집니다.',
+  '불빛이 난로처럼 은은해지는 해라, 드러내기보다 안을 밝히고 지혜를 모읍니다.',
+  '꺼진 불씨가 다시 타오르는 해라, 그만두려 했던 일을 새 마음으로 다시 붙잡기 좋습니다.'],
+ ['봄 우레가 처음 울리는 해라, 미뤄 둔 일을 시작할 용기가 샘솟습니다.',
+  '우레가 땅을 깨우며 움직이는 해라, 변화가 빠르게 번지고 새 기회가 따라옵니다.',
+  '우렛소리가 세차게 퍼지는 해라, 변화의 한가운데에서 주도권을 잡기 좋지만 성급함은 덜어내세요.',
+  '우레 뒤에 단비가 내리듯 결실이 오는 해라, 벌여 둔 일을 정리하고 성과를 거두기 좋습니다.',
+  '우레가 잠시 멎은 해라, 흔들린 자리를 가다듬고 다음 변화를 조용히 준비합니다.',
+  '다시 우레가 울리는 해라, 망설였던 변화를 실행에 옮기기에 좋은 때가 옵니다.'],
+ ['봄바람이 첫 잎을 흔드는 해라, 작은 아이디어가 부드럽게 자리를 잡습니다.',
+  '바람이 넓게 불어 나아가는 해라, 소통과 협력이 일을 키워 줍니다.',
+  '순풍이 한창 불어오는 해라, 흐름을 타면 일이 술술 풀리지만 중심은 잃지 마세요.',
+  '바람이 열매의 향기를 실어 오는 해라, 꾸준히 전한 마음이 좋은 결과로 돌아옵니다.',
+  '바람이 조용히 걷히는 해라, 밖으로 나서기보다 안을 돌보고 호흡을 고릅니다.',
+  '바람의 방향이 바뀌는 해라, 유연하게 몸을 돌리면 새로운 길이 열립니다.'],
+ ['샘물이 돌틈에서 솟는 해라, 어려움 속에서도 작은 가능성이 보이기 시작합니다.',
+  '물길이 보다 넓어지는 해라, 버틴 시간이 쌓여 문제를 다루는 힘이 자랍니다.',
+  '물결이 크게 일렁이는 해라, 큰 변화의 물속에서 균형을 잡는 지혜가 필요합니다.',
+  '물이 고인 곳에 열매가 맺히는 해라, 고생 끝에 값진 결실을 손에 쥡니다.',
+  '깊은 물이 조용히 흐르는 해라, 겉으로는 잠잠하지만 안에서 지혜가 무르익습니다.',
+  '막혔던 물길이 트이는 해라, 오래 막혀 있던 문제가 하나씩 풀릴 기미가 보입니다.'],
+ ['산에 오르는 첫 발걸음을 떼는 해라, 서두르지 않고 차근차근 자리를 잡습니다.',
+  '산길을 꾸준히 오르는 해라, 한 걸음씩 쌓은 것이 든든한 성과가 됩니다.',
+  '산봉우리에 올라선 해라, 높은 곳에서 주변을 살필 수 있지만 내려올 길도 기억하세요.',
+  '산 아래 곳간이 차는 해라, 꾸준히 다져 온 노력이 알찬 결실을 맺습니다.',
+  '산이 깊은 겨울을 품는 해라, 멈추어 안으로 들어가 지혜를 갈무리하기 좋습니다.',
+  '눈 덮인 산이 봄을 기다리는 해라, 준비를 마치고 새 출발을 조용히 도모합니다.'],
+ ['씨앗이 땅에 내려앉는 해라, 겸손하게 시작해 꾸준히 키우면 뿌리가 내립니다.',
+  '들판에 푸름이 퍼지는 해라, 돌보고 품는 마음이 사람과 일을 키워 줍니다.',
+  '만물이 무성한 들판처럼 넉넉한 해라, 베푸는 손길이 인정과 풍요로 돌아옵니다.',
+  '가을 들판에 열매가 가득한 해라, 수고한 만큼 넉넉히 거두어들이기 좋습니다.',
+  '거둔 것을 곳간에 차곡차곡 쌓는 해라, 모으고 지키는 데 힘이 실립니다.',
+  '저문 들판에 다시 씨를 뿌리는 해라, 터를 다지고 새 계절을 준비하기 좋습니다.']
+];
+
+/* ---------- 중괘(6) × 하괘(3) : 올해의 초점 (18) ---------- */
+var FOCUS = [
+ ['올해 사람을 만나는 일은 씨앗을 심는 것과 같아요. 마음에 드는 인연이 생기면 서두르지 말고 자주 안부를 전하며 천천히 가까워지세요.',
+  '아직 큰 수확을 바라기보다는, 미래의 씨앗이 될 작은 계획을 세워 두는 것이 재물운의 밑거름이 됩니다.',
+  '작은 생활 습관 하나를 새로 들이는 데 좋은 때예요. 아침 물 한 잔, 저녁 산책 15분처럼 꼭 지킬 수 있는 것부터 시작하세요.'],
+ ['새롭게 안 사람과의 관계가 평소의 만남으로 이어지기 좋은 해예요. 연락을 끊지 말고 작은 모임을 자주 만들어 보세요.',
+  '수입이 늘거나 일의 기회가 넓어지기 좋은 해예요. 들어오는 만큼 지출도 늘기 쉬우니 배분의 규칙을 정해 두세요.',
+  '활동량이 많아지는 해인 만큼 에너지도 커져요. 땀 흘린 뒤 풀어 주는 시간을 꼭 챙기고, 무리한 일정은 나눠 두세요.'],
+ ['주위 시선이 모이는 해예요. 인기가 따르는 만큼 오해도 사기 쉬우니, 사람 사이의 소문에 휩쓸리지 않는 것이 중요합니다.',
+  '지출과 투자, 큰 결제가 왕성해지기 쉬운 해예요. 눈앞의 기회가 커 보여도 한 번 더 확인하고, 과한 욕심은 줄이세요.',
+  '의욕이 넘쳐 밤낮이 흐트러지기 쉬운 해예요. 정점에서 지치지 않도록 수면과 식사를 먼저 챙기면 흐름이 오래갑니다.'],
+ ['오랫동안 쌓아 온 신뢰가 결실을 맺는 해예요. 소중한 사람에게 고마움을 표현하고, 새 인연보다 곁을 챙기는 데 마음을 두세요.',
+  '열매를 거두어들이기 좋은 해예요. 보상과 성과, 계약 같은 결실이 보이니 챙길 것은 분명히 하고 관리하세요.',
+  '수확의 기쁨이 쌓인 뒤 피로가 몰려오기 쉬워요. 일을 마친 뒤의 휴식 시간을 미리 잡아 두면 탈 없이 지나갑니다.'],
+ ['사람 관계를 정리하고 정말 남는 인연만 남기기 좋은 해예요. 애매한 관계는 거리를 두고, 고마운 사람에게 마음을 전하세요.',
+  '들어온 것을 지키고 다듬는 해예요. 큰 확장보다 저축과 정산, 정리가 유리하고 불필요한 지출을 줄이면 내실이 튼튼해집니다.',
+  '몸이 쉬어 달라고 신호를 보내기 쉬운 해예요. 활동을 줄이고 잠을 넉넉히 자며, 차가워진 몸을 따뜻하게 돌보세요.'],
+ ['인연의 수레바퀴가 한 바퀴 도는 해예요. 오래 연락이 끊겼던 사람이 다시 이어지거나, 낯선 사람이 새 가족처럼 다가올 수 있습니다.',
+  '일과 돈의 방식을 바꿔 볼 때가 왔어요. 묵은 계획은 접고 새 계획은 작게 시작하면 이듬해의 바탕이 단단해집니다.',
+  '몸과 마음의 리듬을 새로 짜기 좋은 해예요. 나쁜 습관 하나를 끊고 새 습관 하나를 들이면 한 해가 가볍게 바뀝니다.']
+];
+
+/* ---------- 중괘(6) × 하괘(3) : 상반기 / 하반기 핵심 (18쌍) ---------- */
+var HALF = [
+ [['새 인연을 조심스럽게 틔우는 시기예요. 먼저 다가가기보다 자리를 살피며 마음을 여세요.',
+   '마음이 붙은 사람과의 관계가 자리를 잡아요. 작은 약속을 지키며 신뢰를 쌓으세요.'],
+  ['작은 계획을 세워 씨앗을 심는 시기예요. 지출을 줄이고 새 수입의 문을 두드려 보세요.',
+   '첫 결과가 보이기 시작해요. 작은 성과를 정리하고 다음 씨앗을 준비하세요.'],
+  ['몸의 리듬을 새로 잡는 시기예요. 무리하지 말고 기본 습관을 하나씩 들이세요.',
+   '초반에 들인 습관이 몸에 붙어요. 컨디션을 살피며 겨울 준비를 하세요.']],
+ [['새 얼굴이 늘고 관계의 폭이 넓어져요. 먼저 인사하고 자리를 함께하는 것이 좋습니다.',
+   '컸던 인연이 깊어지거나 정리돼요. 남는 사람에게 마음을 집중하세요.'],
+  ['일의 기회와 수입의 씨앗이 자라요. 배운 것을 실제에 옮겨 보세요.',
+   '수입과 지출이 함께 커지니 연말 정산을 미리 염두에 두세요.'],
+  ['힘이 오르는 시기예요. 운동을 시작하기 좋지만 첫 주부터 욕심내지는 마세요.',
+   '활동량이 많은 만큼 회복 시간이 필요해요. 수면을 넉넉히 챙기세요.']],
+ [['주목받고 사람이 몰려요. 인기의 정점에서 말을 곱게 다듬으면 오래 남습니다.',
+   '화려했던 자리가 가라앉으며 진짜 인연이 드러나요. 남는 사람을 챙기세요.'],
+  ['벌이가 왕성하지만 지출도 커요. 예산 한도를 정해 두면 결실이 남습니다.',
+   '성과를 정리하고 지키는 시기예요. 과한 욕심을 덜고 저축으로 돌리세요.'],
+  ['활력이 넘치지만 과로 경보가 있어요. 바쁠수록 잠을 먼저 챙기세요.',
+   '흥분이 가라앉는 대신 피로가 몰려요. 휴가와 휴식을 미리 잡아 두세요.']],
+ [['노력한 관계가 결실로 이어져요. 고마운 사람에게 먼저 손을 내미세요.',
+   '신뢰가 바탕이 된 관계가 오래가요. 새 인연보다 곁을 돌보세요.'],
+  ['거둘 때가 와요. 성과와 보상, 계약을 꼼꼼히 챙기세요.',
+   '거둔 것을 지키는 시기예요. 정산과 저축으로 내실을 다지세요.'],
+  ['기운이 좋아요. 일을 마무리하며 컨디션을 점검하세요.',
+   '일이 끝나면 피로가 밀려와요. 쉬는 시간을 일정에 넣어 두세요.']],
+ [['관계를 조용히 살피고 정리하는 시기예요. 마음이 편한 사람에게 시간을 쓰세요.',
+   '남은 인연이 더 단단해져요. 따뜻한 말 한마디를 아끼지 마세요.'],
+  ['새로 벌이기보다 모으고 다듬기 좋아요. 지출을 꼼꼼히 점검하세요.',
+   '저장한 것이 튼튼해져요. 연말을 앞두고 다시 정산해 보세요.'],
+  ['활동을 줄이고 몸을 돌보는 시기예요. 잠과 식사를 챙기세요.',
+   '몸이 따뜻해지고 리듬을 찾아요. 이불과 옷을 따뜻하게 하세요.']],
+ [['낯선 전환 속에서 오래된 인연이 되돌아올 수 있어요. 열린 마음으로 만나세요.',
+   '새로 이어진 인연이 자리를 잡아요. 작은 약속부터 지켜 보세요.'],
+  ['묵은 계획을 정리하고 새 방식을 시도하기 좋아요. 충동 지출은 조심하세요.',
+   '새 계획이 윤곽을 드러내요. 작은 성과를 이듬해의 바탕으로 삼으세요.'],
+  ['생활 리듬을 바꾸는 때예요. 나쁜 습관 하나를 끊어 보세요.',
+   '새 습관이 몸에 붙어요. 추운 계절을 앞두고 몸을 따뜻하게 하세요.']]
+];
+
+/* ---------- 월별 한 줄 운세 (음력 1~12월) ---------- */
+var MONTH_JUNG = [
+ ['새해의 계획을 작게라도 하나 세워 씨앗을 심으세요.',
+  '미뤄 둔 첫걸음을 떼면 기분 좋은 시작이 됩니다.',
+  '배움과 시작에 좋은 달, 새로운 문을 두드려 보세요.',
+  '작은 시도의 결과가 보이기 시작합니다.',
+  '심어 둔 일을 꾸준히 돌보는 데 마음을 두세요.',
+  '기세를 무리하게 올리지 말고 속도를 지키세요.',
+  '잠시 쉬어 가며 뿌리를 단단히 다지세요.',
+  '작은 성과를 알아주고 다음 씨앗을 준비하세요.',
+  '거둔 것을 정리하며 내년의 씨앗을 고르세요.',
+  '서두르지 말고 계획을 차분히 가다듬으세요.',
+  '안으로 마음을 모아 다음 시작을 준비하세요.',
+  '한 해 첫 걸음의 보람을 돌아보고 감사하세요.'],
+ ['한 해의 방향을 정하고 힘차게 문을 여세요.',
+  '새 인연과 기회가 자라는 달, 먼저 다가가 보세요.',
+  '배운 것을 실천에 옮기면 실력이 붙습니다.',
+  '관계와 일의 폭이 넓어지니 균형을 잡으세요.',
+  '성장의 초록이 짙어지는 달, 꾸준함이 약이 됩니다.',
+  '바쁨 속에서도 우선순위를 지우고 정리하세요.',
+  '더위에 지치기 쉬우니 호흡을 고르고 나아가세요.',
+  '노력한 것이 눈에 보이기 시작합니다.',
+  '늘어난 살림을 알차게 챙기고 나누세요.',
+  '배운 것을 가다듬어 내 것으로 만드세요.',
+  '성장한 만큼 겸손하게 안을 돌보세요.',
+  '성장의 결실을 감사하며 다음 계획을 세우세요.'],
+ ['의욕이 넘치는 해, 큰 그림을 그려 보세요.',
+  '주목받는 달, 매력을 발휘하되 과시는 덜고요.',
+  '기회가 꽃처럼 피어나는 달, 흐름을 타세요.',
+  '인기와 바쁨이 함께 오니 중심을 잡으세요.',
+  '한창 무르익는 달, 말과 행동을 곱게 다듬으세요.',
+  '정점에 가까우니 열기를 조절하고 쉬어 가세요.',
+  '뜨거움이 높아지는 달, 과욕과 과음을 경계하세요.',
+  '화려함 뒤의 허전함을 살피고 곁을 돌보세요.',
+  '성과를 자랑하기보다 함께 나누면 오래갑니다.',
+  '들뜬 마음을 가라앉히고 정리를 시작하세요.',
+  '주목보다 내실에 마음을 두기 좋습니다.',
+  '한 해의 빛을 감사하며 다음 해를 고르세요.'],
+ ['한 해의 목표를 열매 중심으로 세워 보세요.',
+  '씨앗이 열매로 가는 길을 차근차근 밟습니다.',
+  '노력의 보람이 보이는 달, 진행 상황을 확인하세요.',
+  '맺을 것을 맺기 좋은 달, 약속과 계약을 챙기세요.',
+  '알찬 결실을 향해 마무리에 힘을 주세요.',
+  '수고의 결과가 드러나는 달, 정산을 시작하세요.',
+  '뜨거운 열기 속에서 얻은 열매를 지키세요.',
+  '거둘 때가 가까워요, 빼낼 것과 남길 것을 정하세요.',
+  '수확의 달, 성과를 차분히 챙기고 감사를 전하세요.',
+  '거둔 것을 정리하고 정산을 마무리하세요.',
+  '열매를 곳간에 들이고 내년을 준비하세요.',
+  '한 해의 결실에 감사하며 한 해를 닫으세요.'],
+ ['서두르지 말고 한 해의 목표를 차분히 정리하세요.',
+  '작은 일부터 마무리하며 안을 다지세요.',
+  '새로 벌이기보다 지닌 것을 가다듬기 좋습니다.',
+  '관계와 살림을 조용히 정돈하세요.',
+  '마음의 여유를 챙기며 속도를 낮추세요.',
+  '쉬어 가는 달, 피로를 풀고 컨디션을 살피세요.',
+  '더위에 무리하지 말고 저장과 휴식에 마음을 두세요.',
+  '들인 것을 지키는 달, 지출을 점검하세요.',
+  '거둔 것을 정리하고 일 년을 갈무리하세요.',
+  '정산과 정리를 마치고 겨울을 맞을 준비를 하세요.',
+  '따뜻하게 몸을 돌보고 안으로 마음을 모으세요.',
+  '한 해를 조용히 갈무리하고 감사하세요.'],
+ ['묵은 계획을 내려놓고 새 방향을 적어 보세요.',
+  '낯선 변화가 찾아오면 유연하게 받아들이세요.',
+  '오래된 인연이 돌아오거나 새 인연이 이어집니다.',
+  '자리를 바꾸기 좋은 달, 작은 시도를 해 보세요.',
+  '전환의 바람을 타면 새로운 길이 보입니다.',
+  '생활 리듬을 새로 짜며 나쁜 습관을 끊으세요.',
+  '변화의 한가운데서 중심을 잃지 마세요.',
+  '새 계획이 윤곽을 드러내는 달입니다.',
+  '새 출발의 씨앗을 다시 심어 보세요.',
+  '방향을 점검하고 이듬해의 밑그림을 그리세요.',
+  '마음을 가볍게 비우고 새 계절을 준비하세요.',
+  '한 해를 매듭짓고 새 출발을 다짐하세요.']
+];
+var MONTH_HA = [
+ ['귀한 인연에 먼저 인사하세요.',
+  '새 얼굴과 웃음으로 시작하세요.',
+  '모임과 소개에 열린 마음을 두세요.',
+  '사람이 따라오는 달, 말을 곱게 하세요.',
+  '곁을 지키는 사람에게 감사를 전하세요.',
+  '오해는 한 마디로 풀어 보세요.',
+  '말을 아끼고 귀를 기울이세요.',
+  '오랜 친구가 힘이 되어 줍니다.',
+  '고마운 사람에게 마음을 전하세요.',
+  '사람 정리를 조용히 하기 좋습니다.',
+  '따뜻한 사람과 시간을 보내세요.',
+  '한 해의 인연에 감사하세요.'],
+ ['가계부를 새로 시작해 보세요.',
+  '작은 저축을 시작하기 좋은 달입니다.',
+  '지출을 점검하고 새는 돈을 막으세요.',
+  '들어온 돈을 나누어 놓으세요.',
+  '충동구매를 한 박자 참으세요.',
+  '큰 결제 전에 하루 묵혀 두세요.',
+  '과한 지출을 줄이고 내실을 챙기세요.',
+  '성과와 보상, 계약을 확인하세요.',
+  '거둔 돈을 차분히 정리하세요.',
+  '세금과 정산을 꼼꼼히 살피세요.',
+  '지출을 줄이고 저축을 늘리세요.',
+  '한 해 정산과 내년 예산을 세우세요.'],
+ ['기본 습관 하나로 한 해를 여세요.',
+  '아침 물 한 잔과 가벼운 산책을 챙기세요.',
+  '봄빛을 쬐며 몸을 풀어 보세요.',
+  '활동량을 늘리되 무리하지 마세요.',
+  '잠을 충분히 자고 수분을 챙기세요.',
+  '피로가 쌓이기 쉬운 달, 쉬어 가세요.',
+  '과로와 과식을 경계하세요.',
+  '수면 시간을 먼저 지키세요.',
+  '가을 바람 쐬며 걷기 좋습니다.',
+  '몸을 따뜻하게 하고 감기를 막으세요.',
+  '따뜻한 물과 스트레칭을 잊지 마세요.',
+  '충분한 잠으로 한 해를 마무리하세요.']
+];
+
+
+/* ---------- 상괘(8) 월별 기운 한마디 (8×12) ---------- */
+var MONTH_SANG = [
+ ['뜻을 높이 세우는 달','새 기회가 보이는 달','주도권을 잡기 좋은 달','이름을 드러내는 달','기세가 오르는 달','주변을 살펴야 하는 달','체면보다 실속을 챙기는 달','결실이 드러나는 달','지위를 다지는 달','내실을 점검하는 달','자리를 지키는 달','다시 솟을 준비를 하는 달'],
+ ['기쁜 만남이 트는 달','웃음이 번지는 달','모임이 늘어나는 달','인기가 따르는 달','즐거운 자리가 많은 달','흥에 취하기 쉬운 달','말 조심이 필요한 달','기쁨을 나누는 달','신뢰를 쌓는 달','곁을 돌보는 달','깊은 정을 나누는 달','인연에 감사하는 달'],
+ ['배움의 불씨가 트는 달','재능이 보이는 달','표현이 빛나는 달','주목받는 달','열정이 타오르는 달','열기를 조절하는 달','흥분을 가라앉히는 달','빛을 인정받는 달','지혜를 나누는 달','안으로 밝히는 달','은은한 불빛이 되는 달','불씨를 지키는 달'],
+ ['새 일이 움직이는 달','변화가 트는 달','발걸음을 떼는 달','빠르게 나아가는 달','용기가 필요한 달','성급함을 덜어내는 달','흔들림을 다스리는 달','변화를 정리하는 달','결실을 거두는 달','멈춰 서는 달','다음을 준비하는 달','다시 울릴 준비를 하는 달'],
+ ['방향을 정하는 달','부드럽게 스미는 달','소통이 트는 달','흐름을 타는 달','협력이 빛나는 달','중심을 잡아야 하는 달','흔들리기 쉬운 달','아이디어가 여는 달','호흡을 고르는 달','방향을 바꾸는 달','내 안을 돌보는 달','새 바람을 맞는 달'],
+ ['샘물이 솟는 달','물길이 트는 달','고난을 건너는 달','지혜가 자라는 달','물결이 일렁이는 달','균형을 잡는 달','서두르지 않는 달','문제가 풀리는 달','값진 결실을 거두는 달','깊이를 더하는 달','조용히 흐르는 달','막힌 것이 트이는 달'],
+ ['첫 비탈을 오르는 달','꾸준히 오르는 달','자리를 다지는 달','경계를 살피는 달','멈춰 설 줄 아는 달','내려올 길을 보는 달','산이 품을 넓히는 달','곳간이 차는 달','지혜를 갈무리하는 달','준비를 마치는 달','봄을 기다리는 달','새 출발을 도모하는 달'],
+ ['씨앗이 내려앉는 달','뿌리가 내리는 달','푸름이 퍼지는 달','돌보는 마음이 커지는 달','넉넉함이 넘치는 달','베풀수록 나누는 달','들판이 목마른 달','열매가 가득한 달','거두어들이는 달','곳간에 쌓는 달','터를 다지는 달','다시 씨를 뿌리는 달']
+];
+
+/* ---------- 상괘(8) 반기 · 직장 한마디 ---------- */
+var SANG_H1 = [
+ '하늘 기운이 높이 올라',
+ '연못에 물결이 이는 가운데',
+ '불빛이 밝아지는 가운데',
+ '우레가 새 일을 깨우는 가운데',
+ '바람이 방향을 정하는 가운데',
+ '물길이 굽이쳐 흐르는 가운데',
+ '산을 오르는 가운데',
+ '들판에 씨를 뿌리는 가운데'
+];
+var SANG_H2 = [
+ '하늘이 맑게 가라앉아',
+ '연못이 깊어지는 가운데',
+ '불빛이 은은해지는 가운데',
+ '우레가 잠시 멎는 가운데',
+ '바람이 방향을 바꾸는 가운데',
+ '물이 깊어지는 가운데',
+ '산 아래로 내려오는 가운데',
+ '들판에 열매가 여무는 가운데'
+];
+var SANG_WORK = [
+ '높이 뜨는 기운이라 주도권을 쥐기 좋아요.',
+ '기쁨과 소통의 기운이라 사람을 통해 일이 풀려요.',
+ '밝힘과 표현의 기운이라 재능을 알리기 좋아요.',
+ '시작과 변화의 기운이라 새 일을 벌이기 좋아요.',
+ '순응과 소통의 기운이라 흐름을 타고 풀려요.',
+ '지혜와 굽이침의 기운이라 어려움을 지혜로 넘겨요.',
+ '멈춤과 다짐의 기운이라 자리를 단단히 다지기 좋아요.',
+ '포용과 축적의 기운이라 꾸준히 쌓아 키우기 좋아요.'
+];
+
+/* ---------- 해설 조합 ---------- */
+function contentFor(sangNo, jungNo, haNo){
+  var s=SANG[sangNo], j=JUNG[jungNo], h=HA[haNo];
+  var scene=SCENE[sangNo-1][jungNo-1];
+  var focus=FOCUS[jungNo-1][haNo-1];
+  var half=HALF[jungNo-1][haNo-1];
+  var tips={
+    wealth: j.tips.wealth + (haNo===2 ? ' ' + h.extra : ''),
+    work:   SANG_WORK[sangNo-1] + ' ' + j.tips.work,
+    health: j.tips.health + (haNo===3 ? ' ' + h.extra : ''),
+    rel:    j.tips.rel + (haNo===1 ? ' ' + h.extra : '')
+  };
+  var months=[];
+  for(var m=1;m<=12;m++){
+    months.push({month:m, line: MONTH_SANG[sangNo-1][m-1] + ' · ' + MONTH_JUNG[jungNo-1][m-1] + ' ' + MONTH_HA[haNo-1][m-1]});
+  }
+  return {
+    title: s.title + '에 ' + j.title + ' ' + h.name,
+    keyLine: s.key + '으로 ' + j.name + '의 결을 이루고, ' + h.key + '인 한 해',
+    summary: [s.general, j.general, scene, focus],
+    firstHalf: SANG_H1[sangNo-1] + ' ' + half[0],
+    secondHalf: SANG_H2[sangNo-1] + ' ' + half[1],
+    tips: tips,
+    months: months,
+    layers: {
+      sang: {no:sangNo, name:s.name, hanja:s.hanja, sym:s.sym, el:s.el, title:s.title, key:s.key},
+      jung: {no:jungNo, name:j.name, hanja:j.hanja, title:j.title},
+      ha:   {no:haNo, name:h.name, hanja:h.hanja, key:h.key}
+    }
+  };
+}
+
+root.TojeongEngine = {
+  TARGET_YEAR: TARGET_YEAR,
+  TARGET_GANJI: TARGET_GANJI,
+  TARGET_GANJI_HANJA: TARGET_GANJI_HANJA,
+  SANG:SANG, JUNG:JUNG, HA:HA,
+  taeNum:taeNum,
+  calcFromSolar:calcFromSolar,
+  calcFromLunar:calcFromLunar,
+  solarToLunar:solarToLunar,
+  lunarToSolar:lunarToSolar,
+  contentFor:contentFor,
+  monthsInfo:MONTH_INFO
+};
+})(typeof window!=='undefined'?window:this);
+
+</script>
 <script>
 "use strict";
 /* ================= 광고 슬롯 (기본 꺼짐) =================
@@ -2133,6 +2821,103 @@ $("pcCancel").addEventListener("click", closePhotoCard);
 $("pcModal").addEventListener("click", function(e){ if(e.target === this) closePhotoCard(); });
 document.addEventListener("keydown", function(e){ if(e.key === "Escape") closePhotoCard(); });
 
+/* ================= 토정비결 144괘 ================= */
+var TJ = window.TojeongEngine || null;
+var currentMainTab = "saju";
+function tjP2(n){ return (n<10?"0":"")+n; }
+function tjSteps(r, c){
+  var taeSum=r.age+r.tae.num, monthSum=r.month.days+r.month.num, daySum=r.day.usedDay+r.day.num;
+  var s0=r.sang, j0=r.jung, h0=r.ha;
+  return ''
+    +'<li><b>음력 생일</b>양력 '+r.solarBirth.y+'.'+tjP2(r.solarBirth.m)+'.'+tjP2(r.solarBirth.d)+' → 음력 '+r.lunarBirth.y+'년 '+r.lunarBirth.m+'월 '+r.lunarBirth.d+'일'+(r.lunarBirth.leap?' (윤달)':'')+'</li>'
+    +'<li><b>세는 나이</b>2027 − '+r.lunarBirth.y+' + 1 = '+r.age+'세</li>'
+    +'<li><b>태세수</b>'+TJ.TARGET_GANJI+'('+TJ.TARGET_GANJI_HANJA+') · '+STEM_HANJA[r.tae.stem]+' '+r.tae.stemNum+' + '+BRANCH_HANJA[r.tae.branch]+' '+r.tae.branchNum+' = '+r.tae.num+'</li>'
+    +'<li><b>상괘</b>('+r.age+' + '+r.tae.num+') ÷ 8 → 나머지 '+(taeSum%8)+' → <b class="in">상괘 '+s0+'</b></li>'
+    +'<li><b>월건수</b>음력 '+r.month.m+'월 '+r.month.name+'('+r.month.hanja+') · '+STEM_HANJA[r.month.stem]+' '+r.month.stemNum+' + '+BRANCH_HANJA[r.month.branch]+' '+r.month.branchNum+' = '+r.month.num+' · 그 달 '+r.month.days+'일</li>'
+    +'<li><b>중괘</b>('+r.month.days+' + '+r.month.num+') ÷ 6 → 나머지 '+(monthSum%6)+' → <b class="in">중괘 '+j0+'</b></li>'
+    +'<li><b>일진수</b>2027년 음력 '+r.month.m+'월 '+r.day.usedDay+'일 = 양력 '+r.day.solar.y+'.'+tjP2(r.day.solar.m)+'.'+tjP2(r.day.solar.d)+' '+r.day.name+'('+r.day.hanja+')일 · '+STEM_HANJA[r.day.stem]+' '+r.day.stemNum+' + '+BRANCH_HANJA[r.day.branch]+' '+r.day.branchNum+' = '+r.day.num+'</li>'
+    +'<li><b>하괘</b>('+r.day.usedDay+' + '+r.day.num+') ÷ 3 → 나머지 '+(daySum%3)+' → <b class="in">하괘 '+h0+'</b></li>'
+    +'<li><b>괘 번호</b>상괘 '+s0+' · 중괘 '+j0+' · 하괘 '+h0+' → <b class="in">'+r.gwae+'괘</b></li>';
+}
+function renderTojeong(){
+  var box = $("tjResult"); if(!box || !TJ) return;
+  var r0 = readMainForm();
+  if(r0.error){
+    box.innerHTML = '<section class="card"><h2>토정비결 144괘</h2><div class="err show">'+esc(r0.error)+'</div></section>';
+    return;
+  }
+  var r = r0.lunarRaw
+    ? TJ.calcFromLunar(r0.lunarRaw.y, r0.lunarRaw.m, r0.lunarRaw.d, r0.lunarRaw.leap)
+    : TJ.calcFromSolar(r0.opt.y, r0.opt.m, r0.opt.d);
+  if(!r.ok){
+    box.innerHTML = '<section class="card"><h2>토정비결 144괘</h2><p class="sub" style="margin:0">'+esc(r.error)+'</p></section>';
+    return;
+  }
+  var c = TJ.contentFor(r.sang, r.jung, r.ha);
+  var nmDisp = r0.name ? esc(r0.name) : "내 사주";
+  var lb = r.lunarBirth, sb = r.solarBirth;
+  var h = '';
+  h += '<div class="tj-banner">'
+    + '<span class="tj-hanja" aria-hidden="true">'+BRANCH_HANJA[7]+'</span>'
+    + '<p class="tj-kicker">2027 정미년(丁未) 토정비결 · 144괘</p>'
+    + '<p class="tj-gwae">제 '+r.gwae+'괘</p>'
+    + '<p class="tj-name">'+esc(c.title)+'</p>'
+    + '<p class="tj-key">'+esc(c.keyLine)+'</p>'
+    + '</div>';
+  h += '<div class="tj-who"><b>'+nmDisp+'</b> · 양력 '+sb.y+'.'+tjP2(sb.m)+'.'+tjP2(sb.d)+' → 음력 '+(lb.leap?'윤':'')+lb.y+'.'+tjP2(lb.m)+'.'+tjP2(lb.d)+' · 세는 나이 '+r.age+'세</div>';
+  if(r.notes && r.notes.length) h += '<div class="tj-notes">'+r.notes.map(esc).join(' ')+'</div>';
+  h += '<div class="tj-top" aria-label="괘를 이루는 세 숫자">'
+    + '<div class="tj-tile"><span class="tk">상괘</span><span class="tn">'+r.sang+'</span><span class="tv"><b>'+esc(c.layers.sang.name)+'('+esc(c.layers.sang.hanja)+') '+esc(c.layers.sang.sym)+'</b><br>'+esc(c.layers.sang.title)+'</span></div>'
+    + '<div class="tj-tile"><span class="tk">중괘</span><span class="tn">'+r.jung+'</span><span class="tv"><b>'+esc(c.layers.jung.name)+'('+esc(c.layers.jung.hanja)+')</b><br>'+esc(c.layers.jung.title)+' 결</span></div>'
+    + '<div class="tj-tile"><span class="tk">하괘</span><span class="tn">'+r.ha+'</span><span class="tv"><b>'+esc(c.layers.ha.name)+'('+esc(c.layers.ha.hanja)+')</b><br>'+esc(c.layers.ha.key)+'</span></div>'
+    + '</div>';
+
+  h += '<section class="card"><h2>한눈에 보기</h2><div class="tj-body">'
+    + c.summary.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('')
+    + '</div></section>';
+
+  h += '<section class="card"><h2>상반기 · 하반기 핵심</h2><div class="tj-half">'
+    + '<div class="mini"><div class="t">상반기 · 음력 1~6월</div><p>'+esc(c.firstHalf)+'</p></div>'
+    + '<div class="mini"><div class="t">하반기 · 음력 7~12월</div><p>'+esc(c.secondHalf)+'</p></div>'
+    + '</div></section>';
+
+  h += '<section class="card"><h2>분야별 한 해 조언</h2>'
+    + '<div class="tj-tip"><div class="fname">재물</div><p>'+esc(c.tips.wealth)+'</p></div>'
+    + '<div class="tj-tip"><div class="fname">직장 · 일</div><p>'+esc(c.tips.work)+'</p></div>'
+    + '<div class="tj-tip"><div class="fname">건강</div><p>'+esc(c.tips.health)+'</p></div>'
+    + '<div class="tj-tip"><div class="fname">인간관계</div><p>'+esc(c.tips.rel)+'</p></div>'
+    + '</section>';
+
+  h += '<section class="card"><h2>월별 한 줄 운세</h2><p class="tj-monthnote">음력 정월~섣달 기준이에요.</p><div class="tj-months">'
+    + c.months.map(function(mo){ return '<div class="tj-mrow"><span class="tj-mm">'+mo.month+'월</span><p>'+esc(mo.line)+'</p></div>'; }).join('')
+    + '</div>'
+    + '<details class="tj-calc"><summary>괘가 나온 계산 과정 보기</summary>'
+    + '<p class="tj-calc-note">전통 작괘법으로 계산했어요. 태어난 시간은 쓰지 않으며, 나머지가 0이면 상·중·하괘를 8·6·3으로 봅니다.</p>'
+    + '<ul class="tj-steps">'+tjSteps(r,c)+'</ul></details>'
+    + '</section>';
+  box.innerHTML = h;
+}
+var TABS2 = [{id:"saju",tab:"tab-saju",panel:"panel-saju"},{id:"tojeong",tab:"tab-tojeong",panel:"panel-tojeong"}];
+function switchMainTab(id){
+  var found = false;
+  TABS2.forEach(function(t){
+    var on = (t.id === id);
+    if(on) found = true;
+    $(t.tab).setAttribute("aria-selected", on ? "true" : "false");
+    $(t.panel).classList.toggle("hidden", !on);
+  });
+  if(!found) return;
+  currentMainTab = id;
+  if(id === "tojeong") renderTojeong();
+  try{ sessionStorage.setItem("saju_web_tab", id); }catch(e){}
+}
+TABS2.forEach(function(t){
+  $(t.tab).addEventListener("click", function(){
+    switchMainTab(t.id);
+    try{ $(t.tab).scrollIntoView({block:"nearest"}); }catch(e){}
+  });
+});
+
 /* ================= 입력 처리 ================= */
 function radioVal(name){
   var el = document.querySelector('input[name="'+name+'"]:checked');
@@ -2182,6 +2967,7 @@ function readMainForm(){
   }
   return {opt:{y:sy,m:sm,d:sd,hour:hour,minute:minute,noTime:noTime,
                gender:radioVal("gender"),yajasi:$("yajasi").checked,trueSolar:$("trueSolar").checked},
+          lunarRaw: (cal==="lunar") ? {y:y,m:m,d:d,leap:$("leapMonth").checked} : null,
           name:$("name").value.trim(), label:label};
 }
 
@@ -2201,6 +2987,8 @@ $("goBtn").addEventListener("click", function(){
   showErr("formErr","");
   $("exampleNote").classList.remove("show");
   renderSaju(calcSaju(r.opt), r.name, r.label);
+  renderTojeong();
+  switchMainTab("saju");
   $("result").scrollIntoView({behavior:"smooth", block:"start"});
 });
 
@@ -2234,6 +3022,16 @@ document.querySelectorAll('input[name="cal"]').forEach(function(el){
   $(id).addEventListener("input", updateSijinHint);
   $(id).addEventListener("change", updateSijinHint);
 });
+var mainFormCard = $("mainFormCard");
+if(mainFormCard){
+  mainFormCard.addEventListener("change", function(){ if(currentMainTab === "tojeong") renderTojeong(); });
+  mainFormCard.addEventListener("input", function(e){
+    if(currentMainTab === "tojeong" && (e.target.id === "name" || e.target.id === "year" || e.target.id === "month" || e.target.id === "day")){
+      clearTimeout(mainFormCard._tjT);
+      mainFormCard._tjT = setTimeout(renderTojeong, 280);
+    }
+  });
+}
 
 /* 첫 화면: 예시 사주 */
 try{ updateSijinHint(); }catch(e){}
@@ -2241,6 +3039,8 @@ try{
   var r0 = readMainForm();
   if(!r0.error) renderSaju(calcSaju(r0.opt), "", r0.label);
 }catch(e){}
+try{ renderTojeong(); }catch(e){}
+try{ if(sessionStorage.getItem("saju_web_tab") === "tojeong") switchMainTab("tojeong"); }catch(e){}
 /* 광고 슬롯: 기본 꺼짐(enabled:false). 승인 후 ADS_CONFIG만 채우면 자동 활성화 */
 try{ initAdSlots(); }catch(e){}
 </script>
