@@ -93,6 +93,9 @@ details.det[open] summary::after{transform:rotate(180deg)}
 .miss li.none em{display:none}
 .miss li.none b{font-size:13.5px}
 .share{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.copybox{margin:-4px 0 12px;background:var(--card);border-radius:14px;padding:10px 12px}
+.copybox input{display:block;width:100%;height:46px;border:0;border-radius:10px;background:var(--fill);color:var(--text);font-family:inherit;font-size:14px;font-weight:600;padding:0 12px;text-align:left;-webkit-user-select:text;user-select:text}
+.copybox .fine{margin:6px 2px 0}
 .sbtn{min-height:50px;border:0;border-radius:14px;background:var(--card);color:var(--text);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0 8px;transition:transform .12s ease-out}
 .sbtn:active{transform:scale(.97)}
 .sbtn:disabled{opacity:.45;cursor:default}
@@ -260,6 +263,10 @@ table.cmp tr.hl td{font-size:14px}
     <button type="button" class="sbtn" id="btnImg">📸 결과 이미지 저장</button>
     <button type="button" class="sbtn" id="btnLink">🔗 링크 복사</button>
   </div>
+  <div class="copybox" id="copyBox" hidden>
+    <input id="copyUrl" type="text" readonly value="https://jh250427-del.github.io/links/tax/" aria-label="복사할 링크">
+    <p class="fine">길게 눌러 '복사'를 선택하세요.</p>
+  </div>
 
   <div class="card">
     <div class="cardhd">놓친 공제 체크리스트 (자동 진단)</div>
@@ -362,6 +369,7 @@ table.cmp tr.hl td{font-size:14px}
 
 <script>
 window.__taxTrack=function(n,p){if(typeof gtag==='function')gtag('event',n,p||{});};
+window.__copyText=function(t){if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t)}return false};
 if(typeof gtag==='function'){document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a.lnk'):null;if(a)gtag('event','tax_link_click',{link_text:a.textContent.trim(),link_url:a.href});});}
 </script>
 <script>
@@ -595,6 +603,7 @@ function render1(){
     $('mTax').textContent='—';$('mCr').textContent='—';$('mFin').textContent='—';
     $('chk1').innerHTML='';$('basis1').innerHTML='';
     $('missCard').hidden=true;$('missList').innerHTML='';$('missNote').textContent='';
+    $('copyBox').hidden=true;
     $('btnImg').disabled=true;$('btnLink').disabled=true;
     updateSticky(null);
     return;
@@ -893,21 +902,24 @@ function copyLink(){
   var url='https://jh250427-del.github.io/links/tax/';
   track('tax_share_click',{method:'link'});
   function done(){toast('링크 복사 완료!')}
-  function fail(){toast('링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.')}
-  function legacy(){
-    try{
-      var ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');
-      ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
-      document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,url.length);
-      var ok=document.execCommand('copy');document.body.removeChild(ta);
-      ok?done():fail();
-    }catch(e){fail()}
+  function manual(){
+    var box=$('copyBox'),inp=$('copyUrl');
+    if(inp)inp.value=url;
+    if(box)box.hidden=false;
+    toast('링크를 길게 눌러 복사하세요');
   }
+  var res=false;
+  try{if(typeof window!=='undefined'&&typeof window.__copyText==='function')res=window.__copyText(url)}catch(e){res=false}
+  if(res&&typeof res.then==='function'){res.then(done,manual);return}
+  if(res===true){done();return}
+  var ok=false;
   try{
-    if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(done,legacy);
-    }else legacy();
-  }catch(e){legacy()}
+    var ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,url.length);
+    ok=document.execCommand('copy');document.body.removeChild(ta);
+  }catch(e){ok=false}
+  if(ok)done();else manual();
 }
 
 /* ---------- bindings ---------- */
