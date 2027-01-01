@@ -283,6 +283,17 @@
   .luck-item .luck-body small{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
   .luck-item .luck-arrow{flex:none;color:var(--gold);font-weight:900;font-size:18px;line-height:1}
   .hub-link{display:block;margin:12px 0 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  /* ---------- 결과 하단 전환 카드 (다음 스텝) ---------- */
+  .next-card{margin-top:16px;border:1.5px solid rgba(184,134,43,.55);background:radial-gradient(circle at 100% 0%,rgba(184,134,43,.14),transparent 55%),var(--surface)}
+  .next-head{text-align:center;margin-bottom:14px}
+  .next-head .next-orn{color:var(--gold);font-size:15px;letter-spacing:8px;line-height:1;margin-bottom:6px}
+  .next-head h2{margin:0 0 6px;font-size:20px;line-height:1.4;word-break:keep-all}
+  .next-head .sub{margin:0;font-size:13.5px}
+  .next-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:13px 16px;border-radius:14px;font-size:16px;font-weight:900;line-height:1.35;text-align:center;text-decoration:none;word-break:keep-all}
+  .next-btn:active{transform:translateY(1px)}
+  .next-btn.main{background:linear-gradient(135deg,#d9b66c,#b88a3c);color:#1b1408;border:0}
+  .next-btn.sub-btn{margin-top:9px;background:var(--surface2);color:var(--ink);border:1.5px solid var(--gold)}
+  .next-note{margin:12px 0 0;text-align:center;font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
   /* ---------- 탭 · 토정비결 144괘 ---------- */
   .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
   .tab{min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--muted);font-size:16px;font-weight:900;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:8px 10px;line-height:1.25}
@@ -510,8 +521,22 @@
         <span class="luck-arrow" aria-hidden="true">→</span>
       </a>
     </div>
-    <a class="hub-link" href="https://jh250427-del.github.io/links/" target="_blank" rel="noopener noreferrer">전체 링크허브 돌아가기 →</a>
+    <a class="hub-link" href="https://jh250427-del.github.io/links/?from=saju" target="_blank" rel="noopener noreferrer">전체 링크허브 돌아가기 →</a>
   </section>
+
+  <!-- ===== 전환 카드: 사주 결과 하단 '다음 스텝' (링크허브 + 피클 미니앱) ===== -->
+  <section class="card next-card" id="nextCard" aria-labelledby="nextTitle">
+    <div class="next-head">
+      <div class="next-orn" aria-hidden="true">✦ ✦ ✦</div>
+      <h2 id="nextTitle">🍀 2027 정미년 운 트는 다음 스텝</h2>
+      <p class="sub">새해에 챙길 것만 가볍게 골라 보세요</p>
+    </div>
+    <!-- LUCKY_ITEMS_SLOT: '2027 신년 행운템 4종' 쿠팡 파트너스 직링크가 오면 이 자리에 .luck-item 4개를 넣고, 이 카드 안에도 .affiliate-note(대가성 문구)를 함께 추가한다. 지금은 링크·문구 없음. -->
+    <a class="next-btn main" id="nextHubBtn" href="https://jh250427-del.github.io/links/?from=saju" target="_blank" rel="noopener noreferrer">2027 신년 행운템 &amp; 꿀템 모아보기 →</a>
+    <a class="next-btn sub-btn" id="nextAppBtn" href="https://pickle.com/s/5a3SEq6fzGMHoftrF-ihwQ" target="_blank" rel="noopener noreferrer">피클 미니앱으로 저장·공유하기 →</a>
+    <p class="next-note">피클 앱에서 <b>신년운세·사주보기</b> 미니앱으로 열려요. 내 사주·토정비결 144괘·포토카드·궁합 4가지를 한 앱에서 봐요.</p>
+  </section>
+  <!-- ===== /전환 카드 ===== -->
 
   <section class="card" aria-label="궁합 보기">
     <h2>궁합 보기</h2>
@@ -3043,6 +3068,17 @@ try{ renderTojeong(); }catch(e){}
 try{ if(sessionStorage.getItem("saju_web_tab") === "tojeong") switchMainTab("tojeong"); }catch(e){}
 /* 광고 슬롯: 기본 꺼짐(enabled:false). 승인 후 ADS_CONFIG만 채우면 자동 활성화 */
 try{ initAdSlots(); }catch(e){}
+/* 결과 하단 전환 카드: 새 탭으로 열려 페이지가 남으므로 GA4 이벤트가 전송됨 */
+try{
+  var nextHubBtn = $("nextHubBtn");
+  if(nextHubBtn) nextHubBtn.addEventListener("click", function(){
+    if(typeof gtag === "function") gtag("event", "saju_to_linkhub_click", { link_url: nextHubBtn.href, transport_type: "beacon" });
+  });
+  var nextAppBtn = $("nextAppBtn");
+  if(nextAppBtn) nextAppBtn.addEventListener("click", function(){
+    if(typeof gtag === "function") gtag("event", "saju_to_miniapp_click", { link_url: nextAppBtn.href, transport_type: "beacon" });
+  });
+}catch(e){}
 </script>
 </body>
 </html>
